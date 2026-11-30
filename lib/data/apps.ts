@@ -21,7 +21,7 @@ export const WORD_HARBOR: AppInfo = {
 export const TILE_AND_THRONE: AppInfo = {
   name: "Tile & Throne",
   slug: "tile-and-throne",
-  tagline: "A word duel game for iPhone.",
+  tagline: "A word duel game for iPhone and iPad.",
 };
 
 export const ECHO: AppInfo = {
