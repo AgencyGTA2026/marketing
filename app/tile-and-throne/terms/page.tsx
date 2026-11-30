@@ -4,20 +4,20 @@ import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Tile & Throne Terms of Use | Bayline Digital",
-  description: "Terms of use for the Tile & Throne game for iPhone and iPad by Bayline Digital Inc., including in-app purchases, virtual items, leagues and fair play.",
+  description: "Terms of use for the Tile & Throne game by Bayline Digital Inc., including in-app purchases, virtual items, leagues and fair play.",
   path: "/tile-and-throne/terms",
 });
 
 export default function TileAndThroneTermsPage() {
   return (
     <AppDocPage app={TILE_AND_THRONE} eyebrow="TILE & THRONE" title="Terms of use" updated="November 29, 2026">
-      <p className="app-doc-lead">These terms apply to the Tile &amp; Throne app for iPhone and iPad, provided by Bayline Digital Inc. (&ldquo;we&rdquo; or &ldquo;us&rdquo;). By using the app you agree to them and to Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licensed Application End User License Agreement</a> (the &ldquo;Apple EULA&rdquo;), which also applies. If these terms conflict with the Apple EULA, these terms apply to the extent allowed.</p>
+      <p className="app-doc-lead">These terms apply to the Tile &amp; Throne app for iPhone (and, from version 1.0.3, iPad), provided by Bayline Digital Inc. (&ldquo;we&rdquo; or &ldquo;us&rdquo;). By using the app you agree to them and to Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licensed Application End User License Agreement</a> (the &ldquo;Apple EULA&rdquo;), which also applies. If these terms conflict with the Apple EULA, these terms apply to the extent allowed.</p>
 
       <h2>1. Using the app</h2>
       <p>We give you a personal, non-transferable license to use the app on Apple devices you own or control, for your own entertainment. Please don’t copy, modify, reverse engineer, or resell the app, or use cheats or automation to interfere with it.</p>
 
       <h2>2. Coins, trophies, and other virtual items</h2>
-      <p>Coins, bricks, banners, power-ups, trophies, league places, and your empire are part of the game. They have no real-world value, can’t be exchanged for money, and can’t be transferred. We may adjust prices, rewards, and game balance over time. Items are stored on your device and, if you’re signed in to iCloud, backed up to your own iCloud storage; without that backup they’re lost if you delete the app.</p>
+      <p>Coins, bricks, banners, power-ups, trophies, league places, and your empire are part of the game. They have no real-world value, can’t be exchanged for money, and can’t be transferred. We may adjust prices, rewards, and game balance over time. Items are stored on your device. From version 1.0.3, if you’re signed in to iCloud, they’re also backed up to your own iCloud storage. Without that backup, they’re lost if you delete the app.</p>
 
       <h2>3. In-app purchases</h2>
       <p>Purchases are made through Apple and are subject to Apple’s terms. Coin packs and the Starter Pack are consumable and delivered once; the Starter Pack can be bought only once. Remove Ads is a one-time purchase that stops ads between duels and can be restored with the same Apple Account; optional reward videos remain available. Prices are shown in the app in your local currency. Apple handles refunds; if Apple refunds a purchase, the related items may be removed.</p>
