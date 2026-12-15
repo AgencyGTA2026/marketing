@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  devIndicators: false,
   serverExternalPackages: ["@resvg/resvg-js"],
   async headers() {
     const assetNoIndexHeaders = [

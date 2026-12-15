@@ -12,6 +12,7 @@ export const businessConfig = {
 
 export const primaryNavigation = [
   { label: "Services", href: "/services" },
+  { label: "Work", href: "/#work" },
   { label: "Tools", href: "/tools" },
   { label: "Industries", href: "/industries" },
   { label: "Blog", href: "/blog" },
