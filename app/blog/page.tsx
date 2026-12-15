@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { PageHero } from "@/components/page-hero";
 import type { BlogPost } from "@autoblogwriter/sdk";
 import { fetchBlogPosts } from "@autoblogwriter/sdk/next";
 import { Branding } from "@autoblogwriter/sdk/react";
@@ -48,7 +49,11 @@ export default async function BlogPage({ searchParams }: Props) {
 
   return <><Nav /><main>
     <Breadcrumbs items={[{ label: "Blog", href: "/blog" }]} />
-    <section className="page-hero blog-hero wrap"><p className="eyebrow">FIELD NOTES</p><h1>Practical notes on websites, automation and growth.</h1><p>Clear guidance for business owners making decisions about their website, search visibility, lead flow, and internal systems.</p></section>
+    <PageHero scene="writing">
+      <p className="eyebrow">FIELD NOTES</p>
+      <h1>Practical notes on websites, automation <em>and growth.</em></h1>
+      <p>Clear guidance for business owners making decisions about their website, search visibility, lead flow, and internal systems.</p>
+    </PageHero>
     <nav className="topic-nav wrap" aria-label="Article topics">{TOPICS.map((topic) => <Link key={topic.value} href={topic.value === "all" ? "/blog" : `/blog?topic=${topic.value}`} aria-current={topic.value === selected.value ? "page" : undefined}>{topic.label}</Link>)}</nav>
     {featured ? <section className="featured-article wrap"><div>{getHeroImage(featured) ? <img src={getHeroImage(featured)} alt={featured.title} /> : <div className="article-image-placeholder">BAYLINE FIELD NOTES</div>}</div><article><BlogMeta post={featured} /><h2><Link href={`/blog/${featured.slug}`}>{featured.title}</Link></h2>{featured.excerpt && <p>{featured.excerpt}</p>}<Link className="text-link" href={`/blog/${featured.slug}`}>Read the featured article <span aria-hidden="true">↗</span></Link></article></section> : <section className="empty-state wrap"><h2>No published articles in this topic.</h2><p>Choose another topic or check back after the next article is published.</p></section>}
     {rows.length > 0 && <section className="article-list wrap"><p className="eyebrow">LATEST ARTICLES</p>{rows.map((post) => <article className="article-row" key={post.id}><BlogMeta post={post} /><div><h2><Link href={`/blog/${post.slug}`}>{post.title}</Link></h2>{post.excerpt && <p>{post.excerpt}</p>}</div><div><span>{post.categories?.[0] ?? "Field Notes"}</span><Link href={`/blog/${post.slug}`} aria-label={`Read ${post.title}`}>↗</Link></div></article>)}{totalPages > 1 && <nav className="pagination" aria-label="Article pages">{Array.from({ length: totalPages }, (_, index) => { const page = index + 1; const href = `/blog?${new URLSearchParams({ ...(selected.value !== "all" ? { topic: selected.value } : {}), ...(page > 1 ? { page: String(page) } : {}) })}`; return <Link key={page} href={href} aria-current={page === currentPage ? "page" : undefined}>{page}</Link>; })}</nav>}</section>}

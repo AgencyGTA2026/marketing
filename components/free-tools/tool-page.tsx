@@ -1,3 +1,5 @@
+import type { GlassScene } from "@/components/glass-motion";
+import { PageHero } from "@/components/page-hero";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ClosingCTA } from "@/components/editorial";
@@ -6,6 +8,12 @@ import { Nav } from "@/components/nav";
 import { FREE_TOOLS, getToolHref, type FreeTool } from "@/lib/data/tools";
 import { absoluteUrl } from "@/lib/seo";
 import { ToolAnalytics } from "./tool-analytics";
+
+const toolScenes: Record<string, GlassScene> = {
+  "automation-roi-calculator": "bolt",
+  "landing-page-opportunity-calculator": "growth",
+  "website-project-brief-builder": "writing",
+};
 
 export function ToolPage({ tool, children }: { tool: FreeTool; children: React.ReactNode }) {
   const related = FREE_TOOLS.filter((item) => item.slug !== tool.slug);
@@ -40,20 +48,16 @@ export function ToolPage({ tool, children }: { tool: FreeTool; children: React.R
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <section className="tool-hero wrap">
-          <div>
-            <p className="eyebrow">FREE {tool.category.toUpperCase()} TOOL</p>
-            <h1>{tool.title}</h1>
+        <PageHero scene={toolScenes[tool.slug] ?? "tools"} compact>
+          <p className="eyebrow">FREE {tool.category.toUpperCase()} TOOL</p>
+          <h1>{tool.title}</h1>
+          <p>{tool.description}</p>
+          <div className="tool-trust-row" aria-label="Tool details">
+            <span>Free</span>
+            <span>Instant result</span>
+            <span>No signup</span>
           </div>
-          <div>
-            <p>{tool.description}</p>
-            <div className="tool-trust-row" aria-label="Tool details">
-              <span>Free</span>
-              <span>Instant result</span>
-              <span>No signup</span>
-            </div>
-          </div>
-        </section>
+        </PageHero>
         {children}
         <section className="related-tools wrap" aria-labelledby="related-tools-title">
           <p className="eyebrow">MORE FREE TOOLS</p>

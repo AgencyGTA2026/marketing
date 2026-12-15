@@ -1,3 +1,5 @@
+import type { GlassScene } from "./glass-motion";
+import { PageHero } from "@/components/page-hero";
 import Link from "next/link";
 import type { ServiceDetailData } from "@/lib/data/services";
 import { SERVICES_DATA } from "@/lib/data/services";
@@ -7,11 +9,34 @@ import { FAQList, PrimaryButton, SectionHeading } from "./editorial";
 import { InquiryForm } from "./contact";
 import { Breadcrumbs } from "./breadcrumbs";
 
+const serviceScenes: Record<string, GlassScene> = {
+  "custom-websites": "website",
+  "landing-pages": "cursor",
+  "web-apps": "code",
+  automation: "bolt",
+  seo: "growth",
+  maintenance: "shield",
+};
+
 export function ServicePage({ service }: { service: ServiceDetailData }) {
+  const scene = serviceScenes[service.slug] ?? "layers";
   const related = Object.values(SERVICES_DATA).filter((item) => item.slug !== service.slug).slice(0, 3);
   return <><Nav /><main>
     <Breadcrumbs items={[{ label: "Services", href: "/services" }, { label: service.title, href: `/services/${service.slug}` }]} />
-    <section className="service-detail-hero wrap"><div><p className="eyebrow">{service.hero.badge}</p><h1>{service.hero.headline}</h1><p>{service.hero.subheadline}</p><PrimaryButton href="#inquiry">Discuss this service</PrimaryButton></div><div className="fit-panel"><span>BEST FIT</span><h2>{service.bestFit.title}</h2><p>{service.bestFit.description}</p><ul>{service.bestFit.bullets.map((item) => <li key={item}>{item}</li>)}</ul></div></section>
+    <PageHero scene={scene}>
+      <p className="eyebrow">{service.hero.badge}</p>
+      <h1>{service.hero.headline}</h1>
+      <p>{service.hero.subheadline}</p>
+      <PrimaryButton href="#inquiry">Discuss this service</PrimaryButton>
+    </PageHero>
+    <section className="fit-panel wrap">
+      <div>
+        <p className="eyebrow">Best fit</p>
+        <h2>{service.bestFit.title}</h2>
+      </div>
+      <p>{service.bestFit.description}</p>
+      <ul>{service.bestFit.bullets.map((item) => <li key={item}>{item}</li>)}</ul>
+    </section>
     <section className="detail-section detail-dark"><div className="wrap"><SectionHeading eyebrow="WHAT THIS SOLVES" title={service.detailsTitle} description={service.detailsDescription} /><div className="editorial-rows">{service.problems.map((item, index) => <article key={item.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></div></section>
     <section className="detail-section wrap"><SectionHeading eyebrow="WHAT WE BUILD" title="Practical deliverables, clearly defined." /><div className="deliverable-rows">{service.deliverables.map((item, index) => <article key={item.title}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{item.title}</h3><p>{item.description}</p></div><ul>{item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul></article>)}</div></section>
     <section className="detail-section process-band"><div className="wrap"><SectionHeading eyebrow="THE WORKFLOW" title="A straightforward path from problem to launch." /><div className="process-rows">{service.howItWorks.map((item, index) => <article key={item.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{item.title}</h3><p>{item.description}</p></article>)}</div><div className="technical-note"><p className="eyebrow">TECHNICAL CONSIDERATIONS</p><ul>{service.bullets.map((item) => <li key={item}>{item}</li>)}</ul></div></div></section>

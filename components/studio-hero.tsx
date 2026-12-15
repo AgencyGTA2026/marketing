@@ -1,79 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Globe2, Pause, Play, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowUpRight, Globe2, Play, X } from "lucide-react";
 import Link from "next/link";
+import { GlassMotion } from "./glass-motion";
 import styles from "./studio-hero.module.css";
-
-function StudioMark({ covered }: { covered: boolean }) {
-  const video = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const paused = useRef<boolean | null>(null);
-
-  useEffect(() => {
-    const mark = video.current!;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let visible = false;
-
-    function syncPlayback() {
-      if (covered || document.hidden || !visible || (paused.current ?? reduced.matches)) {
-        mark.pause();
-      } else {
-        mark.play().catch(() => setPlaying(false));
-      }
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      syncPlayback();
-    });
-    observer.observe(mark);
-    reduced.addEventListener("change", syncPlayback);
-    document.addEventListener("visibilitychange", syncPlayback);
-    return () => {
-      observer.disconnect();
-      reduced.removeEventListener("change", syncPlayback);
-      document.removeEventListener("visibilitychange", syncPlayback);
-    };
-  }, [covered]);
-
-  return (
-    <div className={styles.art}>
-      <div className={styles.grid} />
-      <svg className={styles.guides} viewBox="0 0 600 540" fill="none" aria-hidden="true">
-        <g stroke="currentColor">
-          <circle cx="300" cy="270" r="235" strokeOpacity=".23" strokeDasharray="3 6" />
-          <path d="M30 60h14m-7 -7v14M556 60h14m-7 -7v14M30 480h14m-7 -7v14" />
-        </g>
-      </svg>
-      <video
-        ref={video}
-        aria-hidden="true"
-        className={styles.mark}
-        src="/bayline-glass.mp4"
-        poster="/bayline-glass.webp"
-        preload="none"
-        muted
-        loop
-        playsInline
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-      />
-      <button
-        type="button"
-        aria-label={playing ? "Pause logo animation" : "Play logo animation"}
-        className={styles.toggle}
-        onClick={() => {
-          paused.current = playing;
-          if (playing) video.current?.pause();
-          else video.current?.play().catch(() => setPlaying(false));
-        }}
-      >
-        {playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />}
-      </button>
-    </div>
-  );
-}
 
 export function StudioHero() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -106,7 +37,7 @@ export function StudioHero() {
             </button>
           </div>
         </div>
-        <StudioMark covered={showReel} />
+        <GlassMotion scene="logo" covered={showReel} className={styles.art} />
       </div>
       <dialog
         className={styles.reel}

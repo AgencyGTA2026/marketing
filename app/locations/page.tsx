@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/page-hero";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ClosingCTA } from "@/components/editorial";
@@ -19,14 +20,14 @@ export default function LocationsPage() {
       <Nav />
       <main>
         <Breadcrumbs items={[{ label: "Locations", href: "/locations" }]} />
-        <section className="page-hero wrap">
+        <PageHero scene="pin">
           <p className="eyebrow">AREAS WE SERVE</p>
-          <h1>Ontario businesses, supported from Toronto.</h1>
+          <h1>Ontario businesses, supported <em>from Toronto.</em></h1>
           <p>
             Bayline works remotely with growing teams across Ontario, with focused pages for
             the communities where local search and service-area context matter most.
           </p>
-        </section>
+        </PageHero>
         <section className="industry-index wrap">
           {Object.values(LOCATIONS_DATA).map((location, index) => (
             <article key={location.citySlug}>

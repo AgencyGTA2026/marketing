@@ -75,48 +75,10 @@
 }
 
 .actions a:hover { background: var(--blue-dark); transform: translateY(-2px); }
-.actions button:hover, .toggle:hover { background: var(--white); border-color: var(--ink); }
+.actions button:hover { background: var(--white); border-color: var(--ink); }
 .hero button { cursor: pointer; }
 
-.art {
-  position: relative;
-  width: 106%;
-  margin: -8% 0 -8% -1%;
-  aspect-ratio: 10 / 9;
-}
-
-.mark, .guides {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  inset: 0;
-  color: var(--blue);
-}
-
-.mark { mix-blend-mode: multiply; pointer-events: none; }
-
-.grid {
-  position: absolute;
-  inset: -22%;
-  background-image: radial-gradient(circle, #52649166 .9px, transparent 1.1px);
-  background-size: 19px 19px;
-  background-position: center;
-  mask-image: radial-gradient(ellipse, black 28%, transparent 71%);
-}
-
-.toggle {
-  position: absolute;
-  right: 6.16%;
-  bottom: 11.11%;
-  transform: translate(50%, 50%);
-  border: 1px solid #bdbfbe;
-  border-radius: 50%;
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  background: var(--paper);
-}
+.art { width: 106%; margin: -8% 0 -8% -1%; }
 
 .reel {
   position: fixed;
@@ -170,7 +132,6 @@
   .label { gap: 10px; font-size: 10px; }
   .actions { margin-top: 24px; gap: 10px; }
   .actions > * { padding-inline: clamp(10px, 4vw, 22px); }
-  .grid { inset: -12%; background-size: 15px 15px; }
 }
 
 @media (max-width: 360px) {

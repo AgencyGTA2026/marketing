@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/page-hero";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ClosingCTA } from "@/components/editorial";
@@ -19,14 +20,14 @@ export default function ToolsPage() {
       <Nav />
       <main>
         <Breadcrumbs items={[{ label: "Free Tools", href: "/tools" }]} />
-        <section className="page-hero wrap tools-index-hero">
+        <PageHero scene="tools">
           <p className="eyebrow">FREE PLANNING TOOLS</p>
-          <h1>Get to a useful answer before the sales call.</h1>
+          <h1>Get to a useful answer before <em>the sales call.</em></h1>
           <p>
             Model the opportunity, clarify the first scope, and take the output with you.
             Every tool is free, instant, and ungated.
           </p>
-        </section>
+        </PageHero>
         <section className="tools-index wrap" aria-label="Free business tools">
           {FREE_TOOLS.map((tool) => (
             <article key={tool.slug}>

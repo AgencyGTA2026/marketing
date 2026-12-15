@@ -1,0 +1,53 @@
+.art {
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+  background: var(--paper);
+  aspect-ratio: 10 / 9;
+}
+
+.mark, .guides {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  color: var(--blue);
+}
+
+.mark { mix-blend-mode: multiply; pointer-events: none; }
+
+.grid {
+  position: absolute;
+  inset: -22%;
+  pointer-events: none;
+  background-image: radial-gradient(circle, #52649166 .9px, transparent 1.1px);
+  background-size: clamp(12px, 3.4cqw, 19px) clamp(12px, 3.4cqw, 19px);
+  background-position: center;
+  mask-image: radial-gradient(ellipse, black 28%, transparent 71%);
+}
+
+.toggle {
+  position: absolute;
+  cursor: pointer;
+  right: 6.16%;
+  bottom: 11.11%;
+  transform: translate(50%, 50%);
+  border: 1px solid #bdbfbe;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+}
+
+.toggle:hover { background: var(--white); border-color: var(--ink); }
+
+@container (max-width: 340px) {
+  .grid { inset: -10%; }
+  .toggle { right: 18px; bottom: 18px; width: 34px; height: 34px; }
+}
+
+@container (max-width: 165px) {
+  .toggle { bottom: 0; }
+}
