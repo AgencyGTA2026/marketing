@@ -1,62 +1,116 @@
-import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
+"use client";
 
-const PROJECTS = [
-  {
-    name: "Coachly",
-    category: "SaaS product · Coaching software",
-    description:
-      "Coaches can prepare sessions, share recaps and track client progress in one workspace.",
-    href: "https://www.coachlycrm.com/",
-    image: "/projects/coachly-landing.webp",
-    alt: "Coachly landing page showing its coaching workspace and session workflow",
-  },
-  {
-    name: "Ottawa Burger Spot",
-    category: "Editorial platform · Local discovery",
-    description:
-      "Readers can browse independent burger reviews by neighbourhood and compare scores across Ottawa.",
-    href: "https://www.ottawaburgerspot.com/",
-    image: "/projects/ottawa-burger-landing.webp",
-    alt: "Ottawa Burger Spot landing page with its bold field-notes design and scoring method",
-  },
-  {
-    name: "AutoBlogWriter",
-    category: "SaaS product · SEO automation",
-    description:
-      "One publishing workflow turns a keyword into a draft, adds imagery and links, and prepares social posts.",
-    href: "https://autoblogwriter.app/",
-    image: "/projects/autoblogwriter-landing.webp",
-    alt: "AutoBlogWriter landing page showing its automated SEO publishing dashboard",
-  },
-] as const;
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { projects, type ProjectCategory } from "@/lib/data/projects";
+import { StudioDialog } from "./studio-dialog";
+import styles from "./home.module.css";
+
+type Filter = "all" | ProjectCategory;
+const filters: [Filter, string][] = [
+  ["all", "All work"],
+  ["website", "Websites"],
+  ["app", "Web apps"],
+  ["automation", "Automation"],
+];
 
 export function SelectedWork() {
+  const [filter, setFilter] = useState<Filter>("all");
+  const [selected, setSelected] = useState<number | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const visible = projects.filter(({ categories }) => filter === "all" || categories.includes(filter));
+  const project = selected === null ? null : visible[selected];
+
+  useEffect(() => {
+    if (selected === null) return;
+    if (!dialog.current?.open) dialog.current?.showModal();
+    dialog.current?.scrollTo(0, 0);
+  }, [selected]);
+
   return (
-    <section className="selected-work" id="work" aria-labelledby="selected-work-title">
-      <div className="wrap">
-        <p className="eyebrow">Portfolio</p>
-        <h2 id="selected-work-title">Selected work.</h2>
-        <div className="project-list">
-          {PROJECTS.map((project) => (
-            <a
-              className="project-link"
-              key={project.name}
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Visit the live ${project.name} website`}
-            >
-              <div className="project-screen">
-                <Image src={project.image} alt={project.alt} fill sizes="(max-width: 820px) 96vw, (max-width: 1300px) 31vw, 398px" />
-              </div>
-              <span>{project.category}</span>
-              <h3>{project.name} <ArrowUpRight aria-hidden="true" /></h3>
-              <p>{project.description}</p>
-            </a>
+    <section
+      id="work"
+      className={`${styles.wrap} ${styles.section} ${styles.work}`}
+      aria-labelledby="selected-work-title"
+    >
+      <div className={styles.heading}>
+        <h2 id="selected-work-title">
+          <svg viewBox="0 0 64 64" aria-hidden="true" stroke="currentColor" strokeWidth="10">
+            <path d="M32 1v62M1 32h62M10 10l44 44M10 54l44-44" />
+          </svg>
+          Selected work
+        </h2>
+        <div className={styles.filters} role="group" aria-label="Filter projects">
+          {filters.map(([key, label]) => (
+            <button key={key} aria-pressed={key === filter} onClick={() => setFilter(key)}>
+              {label}
+            </button>
           ))}
         </div>
       </div>
+      <div className={styles.projects} data-count={visible.length}>
+        {visible.map(({ name, image, height, caption }, index) => (
+          <button
+            key={name}
+            className={styles.case}
+            aria-haspopup="dialog"
+            onClick={() => setSelected(index)}
+          >
+            <span className={styles.window}>
+              <i aria-hidden="true" />
+              <strong>{name}</strong>
+              <b aria-hidden="true" />
+            </span>
+            <span className={styles.cover}>
+              <Image unoptimized src={image} alt="" width={1024} height={height} />
+            </span>
+            <span className={styles.caption}>{caption}</span>
+          </button>
+        ))}
+      </div>
+      <p className={styles.visuallyHidden} aria-live="polite">
+        {visible.length} {visible.length === 1 ? "project" : "projects"} shown
+      </p>
+      <StudioDialog
+        ref={dialog}
+        aria-labelledby="project-name"
+        closeLabel="Close project"
+        onClose={() => setSelected(null)}
+      >
+        {project && selected !== null && (
+          <>
+            <Image
+              unoptimized
+              src={project.image}
+              width={1024}
+              height={project.height}
+              className={styles.projectImage}
+              alt=""
+            />
+            <div className={styles.info}>
+              <div aria-live="polite">
+                <p className={styles.projectType}>{project.caption}</p>
+                <h2 id="project-name">{project.name}</h2>
+                <p>{project.story}</p>
+              </div>
+              <div className={styles.actions}>
+                <Link href="/contact" className={styles.button} onClick={() => dialog.current?.close()}>
+                  Discuss a similar project
+                </Link>
+                {visible.length > 1 && (
+                  <button
+                    className={styles.textLink}
+                    onClick={() => setSelected((selected + 1) % visible.length)}
+                  >
+                    Next project
+                  </button>
+                )}
+              </div>
+            </div>
+          </>
+        )}
+      </StudioDialog>
     </section>
   );
 }

@@ -1,33 +1,30 @@
 import Link from "next/link";
-import { FREE_TOOLS, getToolHref } from "@/lib/data/tools";
-
+import { getToolHref } from "@/lib/data/tools";
+import styles from "./home.module.css";
 export function FreeToolsPreview() {
   return (
-    <section className="free-tools-preview">
-      <div className="wrap">
-        <header>
-          <p className="eyebrow">FREE PLANNING TOOLS</p>
-          <div>
-            <h2>Useful answers before you start a project.</h2>
-            <p>
-              Model the opportunity, clarify the scope, and leave with something you can use.
-              No email gate.
-            </p>
-          </div>
-        </header>
-        <div className="free-tool-cards">
-          {FREE_TOOLS.map((tool) => (
-            <Link key={tool.slug} href={getToolHref(tool.slug)}>
-              <span>{tool.number} · {tool.category}</span>
-              <h3>{tool.title}</h3>
-              <p>{tool.description}</p>
-              <strong>Use the free tool <span aria-hidden="true">↗</span></strong>
-            </Link>
-          ))}
+    <section id="tools">
+      <div className={`${styles.wrap} ${styles.section} ${styles.split}`}>
+        <div>
+          <h2>Free tools</h2>
+          <Link className={styles.textLink} href="/tools">
+            All free tools
+          </Link>
         </div>
-        <Link className="text-link" href="/tools">
-          View all free tools <span aria-hidden="true">↗</span>
-        </Link>
+        <div className={`${styles.rows} ${styles.tools}`}>
+          <Link href={getToolHref("website-project-brief-builder")}>
+            <strong>Website brief builder</strong>
+            <span>Outline the pages, priorities and goals for your new site.</span>
+          </Link>
+          <Link href={getToolHref("automation-roi-calculator")}>
+            <strong>Automation ROI calculator</strong>
+            <span>Estimate what a repetitive task costs your team each year.</span>
+          </Link>
+          <Link href={getToolHref("landing-page-opportunity-calculator")}>
+            <strong>Landing page calculator</strong>
+            <span>See how a change in conversion rate affects monthly leads.</span>
+          </Link>
+        </div>
       </div>
     </section>
   );

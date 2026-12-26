@@ -1,131 +1,123 @@
+import Image from "next/image";
 import Link from "next/link";
-import { AppWindow, ArrowUpRight, CodeXml, PanelsTopLeft, Search, Settings, Workflow } from "lucide-react";
-import { Nav } from "@/components/nav";
-import { Footer } from "@/components/footer";
-import { ClosingCTA, SectionHeading } from "@/components/editorial";
+import { StudioHeader } from "@/components/studio-header";
 import { StudioHero } from "@/components/studio-hero";
 import { SelectedWork } from "@/components/selected-work";
 import { FreeToolsPreview } from "@/components/free-tools-preview";
-import { Reviews } from "@/components/reviews";
-import { serviceNavigation } from "@/lib/data/business";
+import { businessConfig } from "@/lib/data/business";
 import { buildPageMetadata } from "@/lib/seo";
+import styles from "@/components/home.module.css";
 
 export const metadata = buildPageMetadata({
   title: "Websites, Web Apps & Automation | Bayline Digital",
-  description: "Bayline Digital is a Toronto studio building custom websites, web apps and workflow automation for growing businesses across Ontario.",
+  description:
+    "Bayline Digital is a Toronto studio building custom websites, web apps and workflow automation for growing businesses across Ontario.",
   path: "/",
 });
 
-const serviceIcons = {
-  "/services/custom-websites": PanelsTopLeft,
-  "/services/landing-pages": AppWindow,
-  "/services/web-apps": CodeXml,
-  "/services/automation": Workflow,
-  "/services/seo": Search,
-  "/services/maintenance": Settings,
-};
-
-const services = [
-  {
-    title: "Custom websites",
-    description: "Help customers find you, compare your services and request a quote. We design each page around the next step you want them to take.",
-    details: "Marketing websites · Landing pages · Local SEO",
-    href: "/services/custom-websites",
-  },
-  {
-    title: "Web apps",
-    description: "Give customers a place to book sessions, upload documents or check progress. We build the screens, permissions and data connections behind it.",
-    details: "SaaS products · Client portals · Dashboards",
-    href: "/services/web-apps",
-  },
-  {
-    title: "Automation",
-    description: "Turn a form submission into a new CRM record, assign a follow-up and send a confirmation without copying details between tools.",
-    details: "Workflow automation · CRM integrations · Internal tools",
-    href: "/services/automation",
-  },
-];
-
-const process = [
-  ["Find the bottleneck", "We map the tasks that take up your team’s time and the steps that slow customers down."],
-  ["Build a working version", "Your team tries the key screens and workflows with real examples before we finish the build."],
-  ["Connect and launch", "We connect your existing tools, test the full workflow and walk your team through it."],
-];
-
-const principles = [
-  ["Clear scope", "You know what we’ll deliver, what it costs and why each piece matters."],
-  ["Direct access", "Talk to the people designing your screens and writing your code."],
-  ["Full ownership", "You own the finished work and can keep building on it as your business grows."],
-];
-
 export default function Home() {
   return (
-    <>
-      <Nav />
-      <main className="homepage">
+    <div id="top" className={styles.home}>
+      <Link className={styles.skip} href="#main">
+        Skip to content
+      </Link>
+      <StudioHeader />
+      <main id="main" tabIndex={-1}>
         <StudioHero />
-        <nav className="service-band" aria-label="Explore services">
-          <div className="wrap">
-            {serviceNavigation.map(({ href, label }) => {
-              const Icon = serviceIcons[href];
-              return <Link key={href} href={href}><Icon aria-hidden="true" />{label}</Link>;
-            })}
-          </div>
-        </nav>
         <SelectedWork />
-        <section className="home-work wrap" id="services">
-          <div className="home-section-title">
-            <p className="eyebrow">Our services</p>
-            <h2>What we build.</h2>
+        <section className={`${styles.section} ${styles.split} ${styles.services}`} id="services">
+          <div>
+            <h2>
+              What we <br />
+              build
+            </h2>
+            <Link className={styles.textLink} href="/services">
+              Explore all services
+            </Link>
           </div>
-          <div className="service-list">
-            {services.map((item, index) => (
-              <Link className="service-row" key={item.href} href={item.href}>
-                <span>0{index + 1}</span>
-                <h3>{item.title}</h3>
-                <div>
-                  <p>{item.description}</p>
-                  <small>{item.details}</small>
-                </div>
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-            ))}
+          <div className={styles.rows}>
+            <details open>
+              <summary>Custom websites</summary>
+              <p>
+                Give customers a clear way to compare services, see your work and request a quote. We
+                build landing pages for individual campaigns and full sites your team can keep up to
+                date.
+              </p>
+              <div className={styles.links}>
+                <Link href="/services/custom-websites">Website design</Link>
+                <Link href="/services/landing-pages">Landing pages</Link>
+                <Link href="/services/seo">Local SEO</Link>
+              </div>
+            </details>
+            <details>
+              <summary>Web apps</summary>
+              <p>
+                Let customers book appointments, upload files or check a job’s status in one place. We
+                build the screens, permissions and connections to your existing tools.
+              </p>
+              <div className={styles.links}>
+                <Link href="/services/web-apps">Explore web apps</Link>
+              </div>
+            </details>
+            <details>
+              <summary>Automation</summary>
+              <p>
+                When a quote request comes in, add it to your CRM, confirm receipt and assign a follow-up
+                to the right person. We map the handoffs and connect the tools you already use.
+              </p>
+              <div className={styles.links}>
+                <Link href="/services/automation">Explore automation</Link>
+              </div>
+            </details>
+            <details>
+              <summary>Hosting &amp; maintenance</summary>
+              <p>
+                Keep your site running after launch with managed hosting, regular updates and ongoing
+                support.
+              </p>
+              <div className={styles.links}>
+                <Link href="/services/maintenance">Explore maintenance</Link>
+              </div>
+            </details>
           </div>
         </section>
-        <section className="automation-band">
-          <div className="wrap automation-layout">
-            <div>
-              <p className="eyebrow">How we work</p>
-              <h2>From a manual task to a working tool.</h2>
-            </div>
-            <div className="sequence">
-              {process.map(([title, copy], index) => (
-                <div className="sequence-item" key={title}>
-                  <span>{index + 1}</span>
-                  <div><strong>{title}</strong><p>{copy}</p></div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        <Reviews />
         <FreeToolsPreview />
-        <section className="home-approach wrap">
-          <SectionHeading eyebrow="Why Bayline" title="A small team by design." />
-          <div className="principles">
-            {principles.map(([title, copy], index) => (
-              <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p></article>
-            ))}
+        <section id="contact" className={styles.contact}>
+          <div className={`${styles.wrap} ${styles.section}`}>
+            <h2>
+              Let’s talk<span>.</span>
+            </h2>
+            <Image
+              unoptimized
+              src="/bayline-studio/mac.webp"
+              alt=""
+              width="1222"
+              height="1197"
+              className={styles.peek}
+              loading="lazy"
+            />
+            <div className={styles.actions}>
+              <Link className={styles.button} href="/contact">
+                Start a project
+              </Link>
+              <a className={styles.textLink} href={`mailto:${businessConfig.email}`}>
+                {businessConfig.email}
+              </a>
+            </div>
           </div>
         </section>
-        <ClosingCTA
-          eyebrow="Start a project"
-          title="What would you like to build?"
-          copy="Send us your current website, a workflow you’d like to simplify or an idea for an app. You’ll get a personal reply within one business day."
-          linkLabel="Talk through your project"
-        />
       </main>
-      <Footer />
-    </>
+      <footer className={styles.wrap}>
+        <Link className={styles.brand} href="#top">
+          <Image unoptimized src="/bayline-studio/mark.svg" alt="" width="42" height="36" />
+          Bayline Digital
+        </Link>
+        <div>
+          <Link href="/locations">Locations</Link>
+          <a href={`tel:${businessConfig.phone.replace(/[^\d+]/g, "")}`}>{businessConfig.phone}</a>
+          <Link href="#top">Back to top</Link>
+        </div>
+      </footer>
+    </div>
   );
 }
