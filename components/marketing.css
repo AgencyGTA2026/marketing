@@ -55,6 +55,76 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
+.marketing :is(.closing-cta, .location-closing) .eyebrow {
+  color: var(--paper);
+}
+.marketing .section-heading-two h2 {
+  margin-top: 1.6rem;
+}
+.marketing
+  :is(
+    .editorial-rows,
+    .process-rows,
+    .four-steps,
+    .step-rows,
+    .principle-rows,
+    .local-principles,
+    .deliverable-rows,
+    .integration-rows
+  )
+  h3,
+.marketing .related-posts h2 {
+  line-height: 1.14;
+  text-wrap: pretty;
+}
+.marketing
+  :is(
+    .four-steps span,
+    .step-rows span,
+    .editorial-rows article > span,
+    .process-rows article > span,
+    .local-proof > div > span,
+    .offer-meta span,
+    .offer-meta p,
+    .local-principles span,
+    .nearby-links span,
+    .tool-field > div > span,
+    .tool-recommendation > span,
+    .brief-output-section > span,
+    .related-tools a > span:first-child,
+    .related-posts a > span:first-child
+  ) {
+  font:
+    400 0.8125rem/1.5 BaylineMono,
+    monospace;
+  letter-spacing: 0.025em;
+}
+.marketing
+  :is(.blog-branding, .article-branding, .article-image-placeholder, .form-status, .field-error) {
+  font-size: 0.875rem;
+}
+.marketing
+  :is(
+    .fit-panel ul,
+    .service-index-row ul,
+    .deliverable-rows ul,
+    .technical-note ul,
+    .location-offers ul,
+    .four-steps p,
+    .local-principles p,
+    .integration-rows p,
+    .nearby-links,
+    .location-trust,
+    .local-proof p
+  ) {
+  font-size: 0.975rem;
+  line-height: 1.55;
+}
+.marketing
+  :is(.detail-dark, .process-band, .guidance-band, .local-context, .next-steps)
+  :is(.section-description, article p, .technical-note ul) {
+  color: #d4d4d5;
+}
 .marketing .eyebrow:before {
   content: "✳";
   display: inline-block;
@@ -131,10 +201,6 @@
   color: white;
   background: var(--blue);
 }
-.marketing :focus-visible {
-  outline: 3px solid #ff8536;
-  outline-offset: 4px;
-}
 .marketing :is(.breadcrumbs, .contact-hero, .location-hero, .closing-wrap, .location-closing) {
   max-width: none;
   padding-inline: var(--gutter);
@@ -146,11 +212,24 @@
   padding-top: 1rem;
 }
 .marketing .breadcrumbs ol {
+  flex-wrap: nowrap;
   font-size: 0.77rem;
   letter-spacing: 0;
   line-height: 1.5;
   color: inherit;
   text-transform: none;
+}
+.marketing .breadcrumbs li:not(:last-child) {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.marketing .breadcrumbs li:last-child {
+  min-width: 0;
+}
+.marketing .breadcrumbs span[aria-current] {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .marketing .breadcrumbs li::after,
 .marketing .breadcrumbs :is(span[aria-current], a:hover) {
@@ -189,8 +268,32 @@
   margin: 0;
 }
 .marketing .industry-integrations {
-  background: #edf1ff;
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  padding-block: clamp(3.75rem, 7vw, 8rem);
+}
+.marketing .industry-integrations .eyebrow {
+  color: #aec2ff;
+}
+.marketing .industry-integrations :is(.section-description, .integration-rows p) {
+  color: #d4d4d5;
+}
+.marketing .integration-rows {
+  margin: clamp(2.75rem, 6vw, 6rem) 0 0;
+}
+.marketing :is(.integration-rows, .integration-rows article) {
+  border-color: #4a4f56;
+}
+.marketing .integration-rows h3 {
+  font-size: clamp(1.35rem, 2vw, 2.25rem);
+  color: inherit;
+}
+.marketing :is(.industry-index, .service-index-row) h2 {
+  margin: 0;
+  text-wrap: balance;
+}
+.marketing :is(.industry-index, .service-index-row) h2 a:hover {
+  color: var(--blue);
 }
 .marketing .industry-index article,
 .marketing .service-index-row,
@@ -265,6 +368,10 @@
   background: var(--paper);
   border-radius: 7px;
   font-size: 1rem;
+}
+.marketing :is(.tool-field, .form-field) :is(input, textarea)::placeholder {
+  color: #676970;
+  opacity: 1;
 }
 .marketing .tool-field small,
 .marketing .tool-metrics span {
@@ -362,6 +469,12 @@
 .marketing .app-doc-links a {
   font-weight: 700;
 }
+.marketing .app-doc-links a[aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
 .marketing .app-doc-links a:hover {
   text-decoration: underline;
 }
@@ -383,20 +496,33 @@
 }
 @media (max-width: 700px) {
   .marketing .inquiry-form,
-  .marketing .tools-index article,
-  .marketing .industry-index article,
-  .marketing .service-index-row {
+  .marketing .tools-index article {
     grid-template-columns: minmax(0, 1fr);
   }
+  .marketing :is(.industry-index article, .service-index-row) {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1.2rem 0.85rem;
+  }
+  .marketing
+    :is(.industry-index article, .service-index-row, .deliverable-rows article)
+    > span:first-child {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 0.85rem;
+  }
   .marketing :is(.tools-index article, .industry-index article, .service-index-row) > div:last-child {
-    grid-column: 1;
+    grid-column: 1/-1;
   }
   .marketing .tools-index-meta {
     flex-direction: row;
     align-items: center;
   }
+  .marketing .tool-trust-row {
+    gap: 0.45rem;
+  }
   .marketing .tool-trust-row span {
-    font-size: 0.67rem;
+    letter-spacing: 0;
   }
   .marketing .tool-metrics div {
     flex-wrap: wrap;
@@ -617,7 +743,7 @@
   padding-block: clamp(3rem, 6vw, 6rem);
 }
 .marketing .article-row {
-  grid-template-columns: 22% 1fr 10%;
+  grid-template-columns: 22% 1fr minmax(9rem, 15%);
   gap: 3vw;
 }
 .marketing .row-cover img {
@@ -694,8 +820,15 @@
   overflow: auto;
 }
 .marketing .bayline-blog-markdown blockquote {
-  background: #edf1ff;
-  border-radius: 0 12px 12px 0;
+  background: transparent;
+  font-size: 1.12em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.marketing .bayline-blog-markdown :not(pre) > code {
+  color: var(--blue);
+  background: transparent;
+  padding: 0;
 }
 .marketing .bayline-blog-markdown blockquote p:last-child {
   margin-bottom: 0;
@@ -706,6 +839,7 @@
 @media (max-width: 980px) {
   .marketing .article-body aside {
     position: static;
+    order: 1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 1rem;
   }
@@ -726,8 +860,7 @@
     grid-column: 1;
   }
   .marketing .blog-meta {
-    font-size: 0.72rem;
-    gap: 0.75rem;
+    gap: 0.3rem 0.85rem;
   }
 }
 .marketing .example-output > p {

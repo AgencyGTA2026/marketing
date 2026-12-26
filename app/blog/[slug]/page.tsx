@@ -68,7 +68,7 @@ export default async function BlogArticle({ params }: Props) {
       <article>
         <PageHero
           scene="writing"
-          compact
+          variant="compact"
           cover={
             image && (
               <div className="blog-window">

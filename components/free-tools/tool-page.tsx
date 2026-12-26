@@ -44,7 +44,7 @@ export function ToolPage({ tool, children }: { tool: FreeTool; children: React.R
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <PageHero scene={toolScenes[tool.slug] ?? "tools"} compact>
+      <PageHero scene={toolScenes[tool.slug] ?? "tools"} variant="compact">
         <p className="eyebrow">FREE {tool.category.toUpperCase()} TOOL</p>
         <h1>{tool.title}</h1>
         <p>{tool.description}</p>

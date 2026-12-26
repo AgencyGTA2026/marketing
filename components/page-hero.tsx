@@ -41,15 +41,17 @@ export type HeroScene = keyof typeof icons;
 type PageHeroProps = {
   scene: HeroScene;
   children: ReactNode;
-  compact?: boolean;
+  variant?: "compact" | "directory";
   cover?: ReactNode;
 };
 
-export function PageHero({ scene, children, compact = false, cover }: PageHeroProps) {
+export function PageHero({ scene, children, variant, cover }: PageHeroProps) {
   const Icon = icons[scene];
   return (
     <header className={styles.hero}>
-      <div className={`wrap ${styles.layout} ${cover ? styles.article : compact ? styles.compact : ""}`}>
+      <div
+        className={`wrap ${styles.layout} ${cover ? styles.article : variant ? styles[variant] : ""}`}
+      >
         <div className={styles.copy}>{children}</div>
         {cover ?? (
           <div className={styles.art} aria-hidden="true">

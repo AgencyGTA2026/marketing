@@ -79,8 +79,7 @@ export default async function BlogPage({ searchParams }: Props) {
   return (
     <MarketingPage>
       <Breadcrumbs items={[{ label: "Blog", href: "/blog" }]} />
-      <PageHero scene="writing">
-        <p className="eyebrow">FIELD NOTES</p>
+      <PageHero scene="writing" variant="directory">
         <h1>Studio blog.</h1>
         <p>Practical guides to web design, local SEO and automating the work that follows a new lead.</p>
       </PageHero>

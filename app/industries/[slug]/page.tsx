@@ -14,7 +14,7 @@ export function generateStaticParams() { return Object.keys(INDUSTRIES_DATA).map
 export async function generateMetadata({ params }: Props): Promise<Metadata> { const { slug } = await params; const industry = INDUSTRIES_DATA[slug]; if (!industry) return { title: "Industry Not Found | Bayline Digital" }; return buildPageMetadata({ title: industry.metaTitle, description: industry.metaDescription, path: `/industries/${slug}` }); }
 const industryScenes = { hvac: "pin", marketing: "growth", b2b: "tiles" } as const;
 
-export default async function IndustryPage({ params }: Props) { const { slug } = await params; const industry = INDUSTRIES_DATA[slug]; if (!industry) notFound(); const label = ({ "home-services": "Home Services", "marketing-firms": "Marketing Firms", "b2b-enterprises": "B2B Enterprises" } as Record<string, string>)[slug] ?? industry.hero.badge; return <MarketingPage>
+export default async function IndustryPage({ params }: Props) { const { slug } = await params; const industry = INDUSTRIES_DATA[slug]; if (!industry) notFound(); const label = industry.label; return <MarketingPage>
   <Breadcrumbs items={[{ label: "Industries", href: "/industries" }, { label, href: `/industries/${slug}` }]} />
   <PageHero scene={industryScenes[industry.hero.visualType]}>
     <p className="eyebrow">{industry.hero.badge}</p>

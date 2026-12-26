@@ -19,6 +19,7 @@ type FaqBlock = {
 
 export interface IndustryData {
   slug: string;
+  label: string;
   metaTitle: string;
   metaDescription: string;
   adGroupKeywords: string[];
@@ -53,13 +54,14 @@ export interface IndustryData {
 export const INDUSTRIES_DATA: Record<string, IndustryData> = {
   "home-services": {
     slug: "home-services",
+    label: "Home services",
     metaTitle: "Web Design & Lead Automation for Trades & Contractors | Bayline Digital",
     metaDescription: "Get high-converting local service websites with SMS follow-ups. Specialized in local SEO and automated lead scheduling for contractors and home service businesses.",
     adGroupKeywords: ["web design for local trades", "contractor websites", "home services booking automation", "hvac web designer"],
     hero: {
       badge: "Ontario Local Business Growth",
-      headline: "High-converting localized websites that automate your lead capture.",
-      subheadline: "Stop losing bookings. Custom web design & SMS automated follow-ups built for home services and trades.",
+      headline: "Websites for home services.",
+      subheadline: "Help homeowners find your service area, request a quote and get a text back while your crew is on the job.",
       visualType: "hvac",
     },
     painPoints: [
@@ -159,13 +161,14 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
   },
   "marketing-firms": {
     slug: "marketing-firms",
+    label: "Marketing firms",
     metaTitle: "Automated SEO Pipelines & Programmatic Content | Bayline Digital",
     metaDescription: "Scale your organic traffic with automated SEO pipelines and programmatic site architectures. Custom Next.js tools designed for agencies and marketing teams.",
     adGroupKeywords: ["automated blog creation", "seo agency ontario", "programmatic seo", "marketing workflow automation"],
     hero: {
       badge: "SEO Automation & Scaled Content",
-      headline: "Automated SEO pipelines that turn workflows into search visibility.",
-      subheadline: "Accelerate content operations with fast Next.js sites, structured publishing workflows, and automation that reduces manual production work.",
+      headline: "SEO publishing for marketing firms.",
+      subheadline: "We connect your content tools to a Next.js site so your team can review, schedule and publish client pages with fewer manual steps.",
       visualType: "marketing",
     },
     painPoints: [
@@ -265,13 +268,14 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
   },
   "b2b-enterprises": {
     slug: "b2b-enterprises",
+    label: "B2B enterprises",
     metaTitle: "Custom B2B Software & Workflow Automation Development | Bayline Digital",
     metaDescription: "We build secure web applications, multi-tenant B2B portals, and automated business integrations. Practical systems built for growing enterprise teams.",
     adGroupKeywords: ["custom software developer for small business", "b2b web app builder", "workflow integrations", "internal tooling developer"],
     hero: {
       badge: "Custom App Development",
-      headline: "Custom applications and internal tooling built for scaling teams.",
-      subheadline: "Ditch the spreadsheets. We build secure, multi-tenant digital portals and automated API integrations that streamline operations.",
+      headline: "Custom software for B2B teams.",
+      subheadline: "We build customer portals and internal tools that connect to your existing systems, so teams can share order updates without passing spreadsheets around.",
       visualType: "b2b",
     },
     painPoints: [

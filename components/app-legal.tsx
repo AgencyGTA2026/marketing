@@ -26,19 +26,26 @@ export function AppDocPage({
   children: ReactNode;
 }) {
   const base = `/${app.slug}`;
+  const pages = [
+    { href: base, label: app.name },
+    { href: `${base}/support`, label: "Support" },
+    { href: `${base}/privacy`, label: "Privacy policy" },
+    { href: `${base}/terms`, label: "Terms of use" },
+  ];
   return (
     <MarketingPage className="app-doc">
-      <PageHero compact scene={documentScenes[title] ?? "tiles"}>
+      <PageHero variant="compact" scene={documentScenes[title] ?? "tiles"}>
         <p className="eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
         {updated && <p className="app-doc-updated">Effective {updated}</p>}
       </PageHero>
       <div className="wrap app-doc-content">
         <nav className="app-doc-links" aria-label={`${app.name} pages`}>
-          <Link href={base}>{app.name}</Link>
-          <Link href={`${base}/support`}>Support</Link>
-          <Link href={`${base}/privacy`}>Privacy policy</Link>
-          <Link href={`${base}/terms`}>Terms of use</Link>
+          {pages.map(({ href, label }) => (
+            <Link key={href} href={href} aria-current={title === label ? "page" : undefined}>
+              {label}
+            </Link>
+          ))}
         </nav>
         <article className="app-doc-body">{children}</article>
       </div>

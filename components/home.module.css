@@ -61,9 +61,10 @@ body:has(.home dialog[open]) {
   padding: 0;
   background: none;
 }
-.home :focus-visible {
-  outline: 3px solid #ff8536;
-  outline-offset: 5px;
+.theme :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--paper);
 }
 :where(.home) img,
 :where(.home) svg {

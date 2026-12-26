@@ -18,11 +18,10 @@ export default function ToolsPage() {
   return (
     <MarketingPage>
       <Breadcrumbs items={[{ label: "Free Tools", href: "/tools" }]} />
-      <PageHero scene="tools">
-        <p className="eyebrow">Bayline toolkit</p>
-        <h1>Free SEO &amp; website tools.</h1>
+      <PageHero scene="tools" variant="directory">
+        <h1>Free tools.</h1>
         <p>
-          Check your content, tag campaign links or plan your next build. Get a result in your browser
+          Check your SEO, tag campaign links or plan a website project. Get results in your browser
           without signing up.
         </p>
         <div className="status-actions">

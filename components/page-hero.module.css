@@ -18,6 +18,14 @@
   letter-spacing: -0.06em;
   text-wrap: balance;
 }
+.directory .copy h1 {
+  margin-top: 0;
+  font-size: min(10vw, 11rem);
+  letter-spacing: -0.075em;
+}
+.directory .copy h1 + p {
+  max-width: 43ch;
+}
 .copy h1 em {
   font-style: normal;
 }
@@ -96,6 +104,9 @@
   }
   .art {
     width: min(53%, 235px);
+  }
+  .directory .copy h1 {
+    font-size: 16.6vw;
   }
   .compact .art {
     display: none;
