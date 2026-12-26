@@ -15,6 +15,7 @@ export function Footer({ home = false }: { home?: boolean }) {
       </Link>
       <div>
         <Link href="/locations">Locations</Link>
+        <a href="https://leads.baylinedigital.com/?utm_source=bayline_footer">Bayline Leads</a>
         {!home && (
           <a
             href={`mailto:${businessConfig.email}`}

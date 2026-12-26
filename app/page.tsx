@@ -4,6 +4,7 @@ import { StudioHeader } from "@/components/studio-header";
 import { Footer } from "@/components/footer";
 import { StudioHero } from "@/components/studio-hero";
 import { SelectedWork } from "@/components/selected-work";
+import { ConstructionBrief } from "@/components/construction-brief";
 import { FreeToolsPreview } from "@/components/free-tools-preview";
 import { businessConfig } from "@/lib/data/business";
 import { buildPageMetadata } from "@/lib/seo";
@@ -83,6 +84,7 @@ export default function Home() {
           </div>
         </section>
         <FreeToolsPreview />
+        <ConstructionBrief />
         <section id="contact" className={styles.contact}>
           <div className={`${styles.wrap} ${styles.section}`}>
             <h2>
