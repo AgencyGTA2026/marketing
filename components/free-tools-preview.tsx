@@ -12,6 +12,12 @@ export function FreeToolsPreview() {
           </Link>
         </div>
         <div className={`${styles.rows} ${styles.tools}`}>
+          <Link href="/tools#seo">
+            <strong>SEO &amp; analytics tools</strong>
+            <span>
+              Check page descriptions and keywords, create schema markup or build campaign links.
+            </span>
+          </Link>
           <Link href={getToolHref("website-project-brief-builder")}>
             <strong>Website brief builder</strong>
             <span>Outline the pages, priorities and goals for your new site.</span>

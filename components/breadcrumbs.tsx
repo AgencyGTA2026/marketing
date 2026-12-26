@@ -39,7 +39,7 @@ export function Breadcrumbs({ items }: { items: ReadonlyArray<BreadcrumbItem> })
       </nav>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll("<", "\\u003c") }}
       />
     </>
   );

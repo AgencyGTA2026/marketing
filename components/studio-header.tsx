@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { primaryNavigation } from "@/lib/data/business";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import styles from "./home.module.css";
 
@@ -27,7 +29,8 @@ function LocalTime() {
   );
 }
 
-export function StudioHeader() {
+export function StudioHeader({ inner = false }: { inner?: boolean }) {
+  const path = usePathname();
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -63,7 +66,7 @@ export function StudioHeader() {
         <div className={styles.studio}>
           <Link
             className={styles.symbol}
-            href="#top"
+            href={inner ? "/" : "#top"}
             aria-label="Bayline Digital home"
             onClick={() => setOpen(false)}
           >
@@ -91,11 +94,21 @@ export function StudioHeader() {
           className={open ? styles.open : undefined}
           onClick={() => setOpen(false)}
         >
-          <Link href="#work">Work</Link>
-          <Link href="#services">Services</Link>
-          <Link href="#tools">Tools</Link>
-          <Link href="/industries">Industries</Link>
-          <Link href="/blog">Blog</Link>
+          {primaryNavigation.map((item) => {
+            const { href, label } = item;
+            const target = !inner && "homeHref" in item ? item.homeHref : href;
+            return (
+              <Link
+                key={href}
+                href={target}
+                aria-current={
+                  path === href ? "page" : path.startsWith(`${href}/`) ? "location" : undefined
+                }
+              >
+                {label}
+              </Link>
+            );
+          })}
         </nav>
         <Link
           href="/contact"

@@ -1,9 +1,9 @@
 import { AutomationRoiCalculator } from "@/components/free-tools/automation-roi-calculator";
 import { ToolPage } from "@/components/free-tools/tool-page";
-import { FREE_TOOLS } from "@/lib/data/tools";
+import { planningTools } from "@/lib/data/tools";
 import { buildPageMetadata } from "@/lib/seo";
 
-const tool = FREE_TOOLS[0];
+const tool = planningTools[0];
 
 export const metadata = buildPageMetadata({
   title: "Free Automation ROI Calculator | Bayline Digital",

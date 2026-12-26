@@ -15,7 +15,9 @@
   src: url(/bayline-studio/mono.woff) format("woff");
   font-display: swap;
 }
-.home {
+.theme {
+  --white: #fff;
+  --font-geist-mono: BaylineMono, monospace;
   --ink: #101114;
   --blue: #1949ed;
   --paper: #fcfcf9;
@@ -140,6 +142,7 @@ body:has(.home dialog[open]) {
 :where(.home) footer div a {
   padding-block: 10px;
 }
+:where(.home) nav a[aria-current],
 :where(.home) nav a:hover,
 :where(.home) footer a:hover {
   text-decoration: underline;
@@ -630,7 +633,7 @@ body:has(.home dialog[open]) {
   }
 }
 @media (max-width: 680px) {
-  .home {
+  .theme {
     --gutter: 5.2vw;
   }
   .bar {
@@ -753,5 +756,16 @@ body:has(.home dialog[open]) {
   .info .button {
     font-size: 0.9rem;
     padding-inline: 1em;
+  }
+}
+
+:where(.home) footer div {
+  flex-wrap: wrap;
+}
+@media (max-width: 1050px) {
+  :where(.home) footer {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-block: 2rem;
   }
 }

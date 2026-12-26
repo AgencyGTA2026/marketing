@@ -1,38 +1,35 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { Logo } from "./logo";
-import { businessConfig, primaryNavigation, serviceNavigation } from "@/lib/data/business";
+import { businessConfig } from "@/lib/data/business";
 import { trackClientEvent } from "@/lib/analytics";
+import styles from "./home.module.css";
 
-export function Footer() {
+export function Footer({ home = false }: { home?: boolean }) {
   return (
-    <footer className="site-footer">
-      <div className="wrap footer-main">
-        <div className="footer-brand">
-          <Link href="/" aria-label="Bayline Digital home"><Logo /></Link>
-          <p>Clear websites and useful web applications for growing businesses.</p>
-        </div>
-        <div className="footer-column">
-          <span>Explore</span>
-          {primaryNavigation.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
-          <Link href="/locations">Locations</Link>
-          <Link href="/contact">Contact</Link>
-        </div>
-        <div className="footer-column footer-services">
-          <span>Services</span>
-          {serviceNavigation.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
-        </div>
-        <div className="footer-column">
-          <span>Contact</span>
-          <a href={`mailto:${businessConfig.email}`} onClick={() => trackClientEvent("email_click", { location: "footer" })}>{businessConfig.email}</a>
-          <a href={`tel:${businessConfig.phone.replace(/[^\d+]/g, "")}`} onClick={() => trackClientEvent("phone_click", { location: "footer" })}>{businessConfig.phone}</a>
-          <p>{businessConfig.office}</p>
-        </div>
-      </div>
-      <div className="wrap footer-bottom">
-        <span>© {new Date().getFullYear()} {businessConfig.name}</span>
-        <span>Designed and engineered in-house</span>
+    <footer className={styles.wrap}>
+      <Link className={styles.brand} href={home ? "#top" : "/"}>
+        <Image unoptimized src="/bayline-studio/mark.svg" alt="" width="42" height="36" />
+        Bayline Digital
+      </Link>
+      <div>
+        <Link href="/locations">Locations</Link>
+        {!home && (
+          <a
+            href={`mailto:${businessConfig.email}`}
+            onClick={() => trackClientEvent("email_click", { location: "footer" })}
+          >
+            {businessConfig.email}
+          </a>
+        )}
+        <a
+          href={`tel:${businessConfig.phone.replace(/[^\d+]/g, "")}`}
+          onClick={() => trackClientEvent("phone_click", { location: "footer" })}
+        >
+          {businessConfig.phone}
+        </a>
+        <Link href="#top">Back to top</Link>
       </div>
     </footer>
   );

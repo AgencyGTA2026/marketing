@@ -1,3 +1,5 @@
+import { seoTools } from "./seo-tools";
+
 export type FreeTool = {
   number: string;
   slug: string;
@@ -8,9 +10,9 @@ export type FreeTool = {
   category: string;
 };
 
-export const FREE_TOOLS: FreeTool[] = [
+export const planningTools: FreeTool[] = [
   {
-    number: "01",
+    number: "05",
     slug: "automation-roi-calculator",
     title: "Automation ROI Calculator",
     shortTitle: "Automation ROI",
@@ -20,7 +22,7 @@ export const FREE_TOOLS: FreeTool[] = [
     category: "Operations",
   },
   {
-    number: "02",
+    number: "06",
     slug: "landing-page-opportunity-calculator",
     title: "Landing Page Opportunity Calculator",
     shortTitle: "Landing Page Opportunity",
@@ -30,7 +32,7 @@ export const FREE_TOOLS: FreeTool[] = [
     category: "Conversion",
   },
   {
-    number: "03",
+    number: "07",
     slug: "website-project-brief-builder",
     title: "Website Project Brief Builder",
     shortTitle: "Website Brief Builder",
@@ -40,6 +42,8 @@ export const FREE_TOOLS: FreeTool[] = [
     category: "Planning",
   },
 ];
+
+export const FREE_TOOLS: FreeTool[] = [...seoTools, ...planningTools];
 
 export function getToolHref(slug: string) {
   return `/tools/${slug}`;

@@ -1,0 +1,748 @@
+/* Shared V2 treatments for public pages. The studio and private concepts have their own themes. */
+.marketing {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.marketing .wrap {
+  width: auto;
+  margin-inline: var(--gutter);
+}
+.marketing :is(h1, h2, h3, h4) {
+  letter-spacing: -0.05em;
+  font-weight: 700;
+}
+.marketing
+  :is(
+    .section-heading h2,
+    .contact-faq h2,
+    .location-faq h2,
+    .detail-faq h2,
+    .related-tools h2,
+    .local-context h2,
+    .tools-principles h2,
+    .inquiry-layout > div > h2
+  ) {
+  font-size: clamp(2.15rem, 4.6vw, 5rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.marketing
+  :is(
+    .section-description,
+    .faq-list details > p,
+    .industry-index article > div:last-child > p,
+    .service-index-row > div:last-child > p,
+    .tools-index article > div:nth-child(2) > p,
+    .location-offers article > div:nth-child(2) > p,
+    .article-row p
+  ) {
+  font-size: 1.025rem;
+  line-height: 1.6;
+  letter-spacing: -0.015em;
+}
+.marketing
+  :is(
+    .eyebrow,
+    .blog-meta,
+    .tools-index-meta,
+    .location-kicker,
+    .tool-panel-heading > span,
+    .form-heading span
+  ) {
+  font:
+    400 0.8rem/1.5 BaylineMono,
+    monospace;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.marketing .eyebrow:before {
+  content: "✳";
+  display: inline-block;
+  margin-right: 0.65em;
+  font:
+    700 1.25em/1 BaylineInter,
+    sans-serif;
+}
+.marketing
+  :is(
+    .detail-dark,
+    .next-steps,
+    .inquiry-band,
+    .guidance-band,
+    .process-band,
+    .local-context,
+    .related-posts
+  )
+  :is(.eyebrow, .editorial-rows article > span, .process-rows article > span) {
+  color: #aec2ff;
+}
+.marketing :is(.text-link, .faq-list summary) {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.marketing .text-link {
+  font-size: 1rem;
+  padding-bottom: 0.2em;
+  gap: 0.8em;
+}
+.marketing .text-link:hover {
+  border-color: transparent;
+}
+.marketing .faq-list summary {
+  font-size: clamp(1.12rem, 1.65vw, 1.55rem);
+  line-height: 1.25;
+  padding-block: 1rem;
+}
+.marketing .faq-list summary span {
+  font-weight: 400;
+}
+.marketing
+  :is(
+    .primary-button,
+    .closing-cta .text-link,
+    .location-closing .text-link,
+    .form-submit,
+    .tool-copy-button,
+    .tool-cta
+  ) {
+  border-radius: 100px;
+  min-height: 3.25em;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.8em 1.55em;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  justify-content: center;
+  gap: 1rem;
+  line-height: 1.25;
+}
+.marketing
+  :is(header .primary-button, .closing-cta .text-link, .location-closing .text-link, .tool-copy-button) {
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+.marketing :is(header .primary-button, .closing-cta .text-link, .location-closing .text-link):hover {
+  color: white;
+  background: var(--ink);
+}
+.marketing .tool-copy-button:hover {
+  color: white;
+  background: var(--blue);
+}
+.marketing :focus-visible {
+  outline: 3px solid #ff8536;
+  outline-offset: 4px;
+}
+.marketing :is(.breadcrumbs, .contact-hero, .location-hero, .closing-wrap, .location-closing) {
+  max-width: none;
+  padding-inline: var(--gutter);
+  margin: 0;
+  background: var(--blue);
+  color: var(--paper);
+}
+.marketing .breadcrumbs {
+  padding-top: 1rem;
+}
+.marketing .breadcrumbs ol {
+  font-size: 0.77rem;
+  letter-spacing: 0;
+  line-height: 1.5;
+  color: inherit;
+  text-transform: none;
+}
+.marketing .breadcrumbs li::after,
+.marketing .breadcrumbs :is(span[aria-current], a:hover) {
+  color: inherit;
+}
+.marketing .breadcrumbs a:hover {
+  border-color: currentColor;
+}
+.marketing .closing-wrap {
+  padding-block: clamp(3rem, 7vw, 8rem);
+}
+.marketing .closing-cta {
+  padding: 0;
+  min-height: auto;
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: center;
+}
+.marketing .closing-cta h2,
+.marketing .location-closing h2 {
+  margin: 1.8rem 0 0;
+  font-size: clamp(2.6rem, 5.8vw, 6rem);
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+.marketing .closing-cta > div:last-child > p {
+  font-size: 1.1rem;
+  margin-bottom: 1.6rem;
+  color: inherit;
+}
+.marketing .location-closing {
+  min-height: auto;
+  gap: 2rem;
+  padding-block: clamp(3rem, 7vw, 8rem);
+}
+.marketing .location-closing h2 {
+  margin: 0;
+}
+.marketing .industry-integrations {
+  background: #edf1ff;
+  color: var(--ink);
+}
+.marketing .industry-index article,
+.marketing .service-index-row,
+.marketing .tools-index article {
+  min-height: 0;
+  gap: clamp(1.4rem, 3.5vw, 4rem);
+  padding-block: clamp(2rem, 4vw, 4.8rem);
+}
+.marketing
+  :is(.industry-index article, .service-index-row, .deliverable-rows article)
+  > span:first-child,
+.marketing .tools-index-meta span {
+  font:
+    400 1rem/1 BaylineMono,
+    monospace;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+}
+.marketing :is(.industry-index, .service-index-row, .tools-index) h2 {
+  font-size: clamp(1.85rem, 3.45vw, 3.9rem);
+  line-height: 1.04;
+}
+.marketing :is(.related-tools a, .related-services a, .article-row h2 a, .featured-article h2 a):hover {
+  color: var(--blue);
+}
+.marketing .tools-index-meta {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+.marketing .tools-index article > div:last-child {
+  min-height: 0;
+  gap: 1.8rem;
+}
+.marketing .tools-index article > div:last-child > span {
+  font-size: 0.94rem;
+}
+.marketing .tool-trust-row {
+  margin-top: 1.4rem;
+}
+.marketing .tool-trust-row span {
+  border: 0;
+  color: inherit;
+  font-size: 0.76rem;
+  padding: 0;
+}
+.marketing .tool-trust-row span + span:before {
+  content: "·";
+  margin-right: 9px;
+}
+.marketing :is(.tool-workspace, .inquiry-form) {
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 5px 6px 0 var(--ink);
+  overflow: clip;
+}
+.marketing .tool-workspace {
+  margin-block: clamp(2rem, 5vw, 5rem);
+}
+.marketing :is(.tool-input-panel, .tool-result-panel, .inquiry-form) {
+  padding: clamp(1.2rem, 3vw, 3.2rem);
+}
+.marketing .tool-field-grid {
+  margin-top: 1.7rem;
+}
+.marketing .tool-field :is(input, select, textarea, div) {
+  background: var(--paper);
+  border-radius: 7px;
+  font-size: 1rem;
+}
+.marketing .tool-field small,
+.marketing .tool-metrics span {
+  font-size: 0.78rem;
+}
+.marketing :is(.form-field label, .tool-field > span, .form-heading p) {
+  font-size: 0.88rem;
+}
+.marketing
+  :is(
+    .tool-panel-heading > p,
+    .tool-recommendation li,
+    .brief-output-section p,
+    .brief-output-section li
+  ) {
+  font-size: 0.94rem;
+}
+.marketing .tool-panel-heading-dark h2 {
+  font-size: clamp(2rem, 3.6vw, 4rem);
+}
+.marketing .tool-result-panel {
+  gap: 1.15rem;
+}
+.marketing
+  .tool-result-panel
+  :is(.tool-metrics, .tool-recommendation, .brief-output-section, .tool-copy-button) {
+  margin-top: 0.6rem;
+}
+.marketing .tool-cta {
+  margin-top: 1rem;
+}
+.marketing .tool-cta:hover {
+  color: var(--ink);
+  background: var(--paper);
+}
+.marketing .form-field :is(input, select, textarea) {
+  font-size: 1rem;
+  min-width: 0;
+}
+.marketing .inquiry-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: start;
+}
+.marketing .form-submit {
+  grid-column: 1/-1;
+}
+.marketing :is(.contact-hero, .location-hero) {
+  min-height: 0;
+  align-items: start;
+  gap: clamp(2rem, 5vw, 6rem);
+  padding-block: clamp(2.3rem, 5vw, 6rem);
+}
+.marketing
+  :is(.contact-hero, .location-hero)
+  > div
+  :is(.eyebrow, p:not(.eyebrow), dt, em, .location-trust) {
+  color: inherit;
+}
+.marketing :is(.contact-hero, .location-hero) h1 {
+  font-size: clamp(2.5rem, 5vw, 5.6rem);
+  letter-spacing: -0.06em;
+}
+.marketing .form-visual {
+  width: clamp(120px, 14vw, 220px);
+  margin: 2rem 0;
+}
+.marketing .location-kicker span,
+.marketing .location-trust span:before {
+  background: currentColor;
+}
+.marketing .contact-hero dl {
+  border-color: #ffffff80;
+}
+.marketing .contact-hero dl div {
+  font-size: 0.98rem;
+  border-color: #ffffff80;
+}
+.marketing .contact-hero dd a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.marketing.app-doc {
+  max-width: none;
+  padding: 0;
+}
+.marketing .app-doc-content {
+  max-width: 52rem;
+  margin-inline: auto;
+  width: calc(100% - 2 * var(--gutter));
+  padding-block: 1rem 6rem;
+}
+.marketing .app-doc-body ul {
+  list-style: disc;
+}
+.marketing .app-doc-links a {
+  font-weight: 700;
+}
+.marketing .app-doc-links a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 980px) {
+  .marketing .inquiry-layout,
+  .marketing .closing-cta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .marketing .form-visual {
+    display: none;
+  }
+  .marketing .tool-field-grid {
+    gap: 1.25rem;
+  }
+  .marketing .tools-index article {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .marketing .inquiry-form,
+  .marketing .tools-index article,
+  .marketing .industry-index article,
+  .marketing .service-index-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .marketing :is(.tools-index article, .industry-index article, .service-index-row) > div:last-child {
+    grid-column: 1;
+  }
+  .marketing .tools-index-meta {
+    flex-direction: row;
+    align-items: center;
+  }
+  .marketing .tool-trust-row span {
+    font-size: 0.67rem;
+  }
+  .marketing .tool-metrics div {
+    flex-wrap: wrap;
+  }
+  .marketing .contact-hero dl div {
+    grid-template-columns: 5.2rem minmax(0, 1fr);
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+  .marketing .contact-hero dd {
+    font-size: 0.88rem;
+  }
+  .marketing
+    :is(
+      .inquiry-band,
+      .guidance-band,
+      .next-steps,
+      .contact-faq,
+      .detail-section,
+      .detail-faq,
+      .tools-principles,
+      .related-tools
+    ) {
+    padding-block: 3.75rem;
+  }
+}
+
+.marketing .input-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.marketing .input-actions button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  color: var(--blue);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.26em;
+}
+.marketing .tool-field label {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.marketing .tool-field [role="alert"] {
+  color: var(--danger);
+}
+.marketing .tool-result-panel pre {
+  padding: 1.25rem;
+  background: #232528;
+  white-space: pre-wrap;
+  border-radius: 0.6rem;
+  font:
+    0.9rem/1.55 BaylineMono,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.marketing .tool-result-panel dl > div {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid #54565a;
+}
+.marketing .tool-result-panel dd {
+  text-align: right;
+  font:
+    0.9rem/1.45 BaylineMono,
+    monospace;
+  color: #bed0ff;
+}
+.marketing .snippet {
+  background: white;
+  padding: 1.25rem;
+  border-radius: 0.7rem;
+  color: #363a41;
+  line-height: 1.4;
+}
+.marketing .snippet strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0.3rem 0;
+  font:
+    400 1.28rem/1.3 Arial,
+    sans-serif;
+  color: #1a0dab;
+}
+.marketing .snippet p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font:
+    400 0.95rem/1.45 Arial,
+    sans-serif;
+}
+.marketing .tool-guide {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  margin-bottom: 5rem;
+}
+.marketing .tool-guide h2 {
+  font-size: clamp(2rem, 3.8vw, 4rem);
+  line-height: 1.02;
+}
+.marketing .tool-guide p {
+  margin-bottom: 1rem;
+  max-width: 62ch;
+  line-height: 1.65;
+}
+@media (max-width: 760px) {
+  .marketing .tool-guide {
+    grid-template-columns: 1fr;
+  }
+}
+.marketing .tools-index {
+  padding-block: clamp(3rem, 5vw, 6rem) 1rem;
+}
+.marketing .tools-index h2,
+.marketing .feed-title {
+  font-size: clamp(2.1rem, 4.6vw, 5rem);
+  max-width: none;
+  line-height: 1.05;
+  margin: 0 0 1.5rem;
+}
+.marketing :is(.tool-group-heading, .feed-title):before {
+  content: "✳";
+  color: var(--blue);
+  margin-right: 0.3em;
+}
+.marketing .tools-index h3 {
+  font-size: clamp(1.8rem, 3vw, 3.6rem);
+  line-height: 1.06;
+}
+.marketing .tools-index h3 a:hover {
+  color: var(--blue);
+}
+.marketing .topic-nav {
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding-block: 1.5rem;
+  overflow: visible;
+}
+.marketing .topic-nav a {
+  font-size: 0.98rem;
+  letter-spacing: -0.025em;
+  padding: 0.65em 1.1em;
+  border: 0;
+  color: var(--ink);
+  border-radius: 100px;
+}
+.marketing .topic-nav a:hover {
+  color: var(--blue);
+}
+.marketing .topic-nav a[aria-current] {
+  color: white;
+  background: var(--ink);
+}
+.marketing .featured-article {
+  min-height: 0;
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: center;
+  padding-block: clamp(2rem, 5vw, 6rem);
+}
+.marketing .featured-article > div {
+  min-height: 0;
+  background: none;
+}
+.marketing .featured-article article {
+  padding: 0;
+}
+.marketing .featured-article h2 {
+  font-size: clamp(2rem, 3.6vw, 4.2rem);
+}
+.marketing .blog-window {
+  display: block;
+  border: 2px solid var(--ink);
+  box-shadow: 5px 6px 0 var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+.marketing a.blog-window:hover {
+  box-shadow: 5px 6px 0 var(--blue);
+}
+.marketing .blog-window > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid;
+  padding: 0.7em 1em;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.marketing .blog-window > span:before {
+  content: "•••";
+  letter-spacing: 0.08em;
+}
+.marketing .blog-window > span:after {
+  content: "+";
+  font-size: 1.25em;
+}
+.marketing .blog-window img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+}
+.marketing .article-list {
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+.marketing .article-row {
+  grid-template-columns: 22% 1fr 10%;
+  gap: 3vw;
+}
+.marketing .row-cover img {
+  aspect-ratio: 1.6;
+  width: 100%;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  object-fit: cover;
+}
+.marketing .article-row h2 {
+  margin-top: 0.55em;
+  font-size: clamp(1.45rem, 2.4vw, 2.7rem);
+}
+.marketing .article-row > div:last-child {
+  align-items: center;
+  align-self: start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+.marketing .article-row > div:last-child a {
+  display: grid;
+  place-items: center;
+  border: 1px solid;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+}
+.marketing .pagination {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.marketing .pagination a {
+  border-radius: 50%;
+  font-size: 1rem;
+}
+.marketing .article-body {
+  gap: clamp(2rem, 6vw, 7rem);
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+.marketing .article-body aside {
+  align-self: start;
+  position: sticky;
+  top: 2rem;
+}
+.marketing .article-body aside span {
+  font-size: 0.78rem;
+}
+.marketing .article-body aside p {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.marketing .article-body aside a {
+  color: var(--blue);
+}
+.marketing .bayline-blog-markdown {
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  color: var(--ink);
+  line-height: 1.72;
+}
+.marketing .bayline-blog-markdown h2 {
+  font-size: clamp(1.8rem, 3.2vw, 3rem);
+  margin-top: 1.5em;
+}
+.marketing .bayline-blog-markdown h3 {
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+}
+.marketing .bayline-blog-markdown :is(ul, ol) {
+  padding-left: 1.4em;
+  list-style: revert;
+}
+.marketing .bayline-blog-markdown table {
+  display: block;
+  overflow: auto;
+}
+.marketing .bayline-blog-markdown blockquote {
+  background: #edf1ff;
+  border-radius: 0 12px 12px 0;
+}
+.marketing .bayline-blog-markdown blockquote p:last-child {
+  margin-bottom: 0;
+}
+.marketing .bayline-blog-markdown img {
+  border-radius: 12px;
+}
+@media (max-width: 980px) {
+  .marketing .article-body aside {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
+  .marketing .blog-window {
+    max-width: 630px;
+  }
+}
+@media (max-width: 700px) {
+  .marketing .topic-nav a {
+    font-size: 0.88rem;
+    padding: 0.55em 0.8em;
+  }
+  .marketing .article-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.3rem;
+  }
+  .marketing .article-row > div:last-child {
+    grid-column: 1;
+  }
+  .marketing .blog-meta {
+    font-size: 0.72rem;
+    gap: 0.75rem;
+  }
+}
+.marketing .example-output > p {
+  font:
+    400 0.82rem/1.5 BaylineMono,
+    monospace;
+  margin-bottom: 0.5rem;
+  color: #bed0ff;
+}
+.marketing .example-output pre {
+  color: #e3e6eb;
+}
+@media (max-width: 360px) {
+  .marketing .contact-hero dl div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}

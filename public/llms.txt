@@ -24,6 +24,14 @@ Service area: Toronto and Ontario, Canada
 - [Local SEO](https://www.baylinedigital.com/services/seo): Technical SEO, local landing pages, structured data, and search foundations.
 - [Maintenance and hosting](https://www.baylinedigital.com/services/maintenance): Ongoing support, deployment, monitoring, and improvements.
 
+## Free tools
+
+- [All tools](https://www.baylinedigital.com/tools): SEO, analytics and project planning.
+- [Meta description checker](https://www.baylinedigital.com/tools/meta-description-checker)
+- [Schema markup generator](https://www.baylinedigital.com/tools/schema-markup-generator)
+- [Keyword density checker](https://www.baylinedigital.com/tools/keyword-density-checker)
+- [UTM builder](https://www.baylinedigital.com/tools/utm-builder)
+
 ## Primary service areas
 
 - [Durham Region](https://www.baylinedigital.com/locations/durham-region)

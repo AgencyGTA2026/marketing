@@ -1,9 +1,9 @@
 import { ToolPage } from "@/components/free-tools/tool-page";
 import { WebsiteProjectBriefBuilder } from "@/components/free-tools/website-project-brief-builder";
-import { FREE_TOOLS } from "@/lib/data/tools";
+import { planningTools } from "@/lib/data/tools";
 import { buildPageMetadata } from "@/lib/seo";
 
-const tool = FREE_TOOLS[2];
+const tool = planningTools[2];
 
 export const metadata = buildPageMetadata({
   title: "Free Website Project Brief Builder | Bayline Digital",

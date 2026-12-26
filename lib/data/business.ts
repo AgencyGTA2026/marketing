@@ -11,9 +11,9 @@ export const businessConfig = {
 } as const;
 
 export const primaryNavigation = [
-  { label: "Services", href: "/services" },
-  { label: "Work", href: "/#work" },
-  { label: "Tools", href: "/tools" },
+  { label: "Work", href: "/#work", homeHref: "#work" },
+  { label: "Services", href: "/services", homeHref: "#services" },
+  { label: "Tools", href: "/tools", homeHref: "#tools" },
   { label: "Industries", href: "/industries" },
   { label: "Blog", href: "/blog" },
 ] as const;

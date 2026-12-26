@@ -1,7 +1,6 @@
 import { PageHero } from "@/components/page-hero";
 import Link from "next/link";
-import { Nav } from "@/components/nav";
-import { Footer } from "@/components/footer";
+import { MarketingPage } from "@/components/marketing-page";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ClosingCTA, SectionHeading } from "@/components/editorial";
 import { SERVICES_DATA } from "@/lib/data/services";
@@ -11,7 +10,7 @@ export const metadata = buildPageMetadata({ title: "Websites, Web Apps & Automat
 
 export default function ServicesPage() {
   const services = Object.values(SERVICES_DATA);
-  return <><Nav /><main>
+  return <MarketingPage>
     <Breadcrumbs items={[{ label: "Services", href: "/services" }]} />
     <PageHero scene="layers">
       <p className="eyebrow">SERVICES</p>
@@ -22,5 +21,5 @@ export default function ServicesPage() {
     <section className="guidance-band"><div className="wrap guidance-layout"><SectionHeading eyebrow="START WITH THE BOTTLENECK" title="The right scope starts with the actual problem." description="A new website is useful when trust is the issue. A custom app earns its place when workarounds are slowing the team down. Automation matters when information keeps getting lost between systems." /><div className="four-steps">{[["01","Review","Understand the current site, tools, traffic, and handoffs."],["02","Prioritize","Choose the smallest useful scope that addresses the bottleneck."],["03","Build","Design, develop, connect, and test the working system."],["04","Handoff","Launch with clear ownership and an understood support path."]].map(([n,t,c]) => <article key={n}><span>{n}</span><h3>{t}</h3><p>{c}</p></article>)}</div></div></section>
     <section className="ownership wrap"><SectionHeading eyebrow="HOW BAYLINE WORKS" title="Clear ownership. Direct communication." /><div className="principle-rows">{[["No mystery handoff","Work directly with the people planning and building the project."],["Useful after launch","The foundation is structured so it can keep changing with the business."],["Your finished work","The code, content, and completed project belong to you."]].map(([t,c]) => <article key={t}><h3>{t}</h3><p>{c}</p></article>)}</div></section>
     <ClosingCTA title="Bring us the bottleneck." copy="Share the current site or workflow. Bayline will help identify the first useful project, without making the scope larger than it needs to be." />
-  </main><Footer /></>;
+  </MarketingPage>;
 }

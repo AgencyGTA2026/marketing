@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { StudioHeader } from "@/components/studio-header";
+import { Footer } from "@/components/footer";
 import { StudioHero } from "@/components/studio-hero";
 import { SelectedWork } from "@/components/selected-work";
 import { FreeToolsPreview } from "@/components/free-tools-preview";
@@ -17,7 +18,7 @@ export const metadata = buildPageMetadata({
 
 export default function Home() {
   return (
-    <div id="top" className={styles.home}>
+    <div id="top" className={`${styles.theme} ${styles.home}`}>
       <Link className={styles.skip} href="#main">
         Skip to content
       </Link>
@@ -107,17 +108,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer className={styles.wrap}>
-        <Link className={styles.brand} href="#top">
-          <Image unoptimized src="/bayline-studio/mark.svg" alt="" width="42" height="36" />
-          Bayline Digital
-        </Link>
-        <div>
-          <Link href="/locations">Locations</Link>
-          <a href={`tel:${businessConfig.phone.replace(/[^\d+]/g, "")}`}>{businessConfig.phone}</a>
-          <Link href="#top">Back to top</Link>
-        </div>
-      </footer>
+      <Footer home />
     </div>
   );
 }

@@ -2,8 +2,7 @@ import { PageHero } from "@/components/page-hero";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ClosingCTA } from "@/components/editorial";
-import { Footer } from "@/components/footer";
-import { Nav } from "@/components/nav";
+import { MarketingPage } from "@/components/marketing-page";
 import { LOCATIONS_DATA } from "@/lib/data/locations";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -16,9 +15,7 @@ export const metadata = buildPageMetadata({
 
 export default function LocationsPage() {
   return (
-    <>
-      <Nav />
-      <main>
+    <MarketingPage>
         <Breadcrumbs items={[{ label: "Locations", href: "/locations" }]} />
         <PageHero scene="pin">
           <p className="eyebrow">AREAS WE SERVE</p>
@@ -49,8 +46,6 @@ export default function LocationsPage() {
           title="Start with the current website."
           copy="Share your location, services, and the page that needs attention. Bayline will reply with a practical first step."
         />
-      </main>
-      <Footer />
-    </>
+      </MarketingPage>
   );
 }
