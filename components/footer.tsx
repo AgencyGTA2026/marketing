@@ -17,6 +17,7 @@ export function Footer() {
           <span>Explore</span>
           {primaryNavigation.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
           <Link href="/locations">Locations</Link>
+          <a href="https://leads.baylinedigital.com/?utm_source=bayline_footer">Bayline Leads</a>
           <Link href="/contact">Contact</Link>
         </div>
         <div className="footer-column footer-services">

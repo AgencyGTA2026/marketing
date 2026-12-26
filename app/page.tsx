@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { ClosingCTA, SectionHeading } from "@/components/editorial";
 import { StudioHero } from "@/components/studio-hero";
 import { SelectedWork } from "@/components/selected-work";
+import { ConstructionBrief } from "@/components/construction-brief";
 import { FreeToolsPreview } from "@/components/free-tools-preview";
 import { Reviews } from "@/components/reviews";
 import { serviceNavigation } from "@/lib/data/business";
@@ -110,6 +111,7 @@ export default function Home() {
         </section>
         <Reviews />
         <FreeToolsPreview />
+        <ConstructionBrief />
         <section className="home-approach wrap">
           <SectionHeading eyebrow="Why Bayline" title="A small team by design." />
           <div className="principles">
