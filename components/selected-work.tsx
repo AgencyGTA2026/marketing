@@ -50,7 +50,7 @@ export function SelectedWork() {
         </div>
       </div>
       <div className={styles.projects} data-count={visible.length}>
-        {visible.map(({ name, image, height, caption }, index) => (
+        {visible.map(({ name, image, imagePosition, width, height, caption }, index) => (
           <button
             key={name}
             className={styles.case}
@@ -63,7 +63,14 @@ export function SelectedWork() {
               <b aria-hidden="true" />
             </span>
             <span className={styles.cover}>
-              <Image unoptimized src={image} alt="" width={1024} height={height} />
+              <Image
+                unoptimized
+                src={image}
+                alt=""
+                width={width ?? 1024}
+                height={height}
+                style={{ objectPosition: imagePosition }}
+              />
             </span>
             <span className={styles.caption}>{caption}</span>
           </button>
@@ -83,9 +90,10 @@ export function SelectedWork() {
             <Image
               unoptimized
               src={project.image}
-              width={1024}
+              width={project.width ?? 1024}
               height={project.height}
               className={styles.projectImage}
+              style={{ objectPosition: project.imagePosition }}
               alt=""
             />
             <div className={styles.info}>
@@ -98,6 +106,11 @@ export function SelectedWork() {
                 <Link href="/contact" className={styles.button} onClick={() => dialog.current?.close()}>
                   Discuss a similar project
                 </Link>
+                {project.href && (
+                  <a className={styles.textLink} href={project.href}>
+                    Visit {project.name} ↗
+                  </a>
+                )}
                 {visible.length > 1 && (
                   <button
                     className={styles.textLink}

@@ -1,80 +1,115 @@
 "use client";
 
-import Image from "next/image";
+import { Maximize, Minimize, Pause, Play, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { businessConfig } from "@/lib/data/business";
 import { projects } from "@/lib/data/projects";
 import { StudioDialog } from "./studio-dialog";
 import styles from "./home.module.css";
 import hero from "./studio-hero.module.css";
 
-const wave = "/bayline-studio/wave.webp";
-const slides = [
-  { name: businessConfig.shortName, caption: "Toronto, ON", image: wave },
-  ...projects,
-  { name: "Let’s build together.", caption: businessConfig.email, image: wave },
-];
-const slideMs = 3000;
-const duration = slideMs * slides.length;
+function clock(seconds: number) {
+  return `0:${Math.floor(seconds).toString().padStart(2, "0")}`;
+}
 
 function Playback() {
-  const progress = useRef<HTMLProgressElement>(null);
-  const [index, setIndex] = useState(0);
-  const [status, setStatus] = useState<"playing" | "paused" | "ended">("playing");
-  const [run, setRun] = useState(0);
-  const slide = slides[index];
+  const video = useRef<HTMLVideoElement>(null);
+  const player = useRef<HTMLDivElement>(null);
+  const [position, setPosition] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    const bar = progress.current;
-    if (status !== "playing" || !bar) return;
-    const start = performance.now() - bar.value;
-    let frame: number;
-    const draw = (now: number) => {
-      bar.value = Math.min(duration, now - start);
-      setIndex(Math.min(slides.length - 1, Math.floor(bar.value / slideMs)));
-      if (bar.value < duration) frame = requestAnimationFrame(draw);
-      else setStatus("ended");
-    };
     const pauseWhenHidden = () => {
-      if (document.hidden) setStatus("paused");
+      if (document.hidden) video.current?.pause();
     };
-    frame = requestAnimationFrame(draw);
+    const syncFullscreen = () => setFullscreen(document.fullscreenElement === player.current);
     document.addEventListener("visibilitychange", pauseWhenHidden);
+    document.addEventListener("fullscreenchange", syncFullscreen);
     return () => {
-      cancelAnimationFrame(frame);
       document.removeEventListener("visibilitychange", pauseWhenHidden);
+      document.removeEventListener("fullscreenchange", syncFullscreen);
     };
-  }, [status, run]);
+  }, []);
 
-  function replay() {
-    if (progress.current) progress.current.value = 0;
-    setIndex(0);
-    setRun((current) => current + 1);
-    setStatus("playing");
-  }
-
-  function toggle() {
-    if (status === "ended") replay();
-    else setStatus(status === "playing" ? "paused" : "playing");
+  function toggle(replay = false) {
+    const clip = video.current;
+    if (!clip) return;
+    if (replay || clip.ended) clip.currentTime = 0;
+    if (!replay && !clip.paused) clip.pause();
+    else void clip.play().catch(() => setPlaying(false));
   }
 
   return (
-    <>
-      <div className={styles.screen}>
-        <Image unoptimized fill loading="eager" src={slide.image} alt="" />
-        <p>
-          {slide.name}
-          <span>{slide.caption}</span>
+    <div ref={player} className={styles.player}>
+      <div className={styles.reelTitle}>Studio showreel</div>
+      <video
+        className={styles.screen}
+        ref={video}
+        src="/bayline-reel.mp4"
+        playsInline
+        muted
+        autoPlay
+        aria-label="Silent Bayline Digital showreel"
+        aria-describedby="reel-summary"
+        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+        onTimeUpdate={(e) => setPosition(e.currentTarget.currentTime)}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => setFailed(true)}
+      />
+      <p id="reel-summary" className={styles.visuallyHidden}>
+        Bayline Digital, Toronto. {projects.map((p) => p.name + " — " + p.caption).join(". ")}. Coachly
+        is a retrospective. Visit baylinedigital.com.
+      </p>
+      {failed ? (
+        <p className={styles.controls} role="alert">
+          Video unavailable.{" "}
+          <a href="/bayline-reel.mp4" download>
+            Download MP4
+          </a>
         </p>
-      </div>
-      <div className={styles.controls}>
-        <button onClick={toggle}>
-          {status === "playing" ? "Pause" : status === "ended" ? "Play" : "Resume"}
-        </button>
-        <progress ref={progress} max={duration} aria-label="Showreel progress" />
-        <button onClick={replay}>Replay</button>
-      </div>
-    </>
+      ) : (
+        <div className={styles.controls}>
+          <button
+            onClick={() => toggle()}
+            aria-label={playing ? "Pause" : position > 0 && position < duration ? "Resume" : "Play"}
+          >
+            {playing ? <Pause /> : <Play />}
+          </button>
+          <input
+            type="range"
+            aria-label="Seek showreel"
+            min={0}
+            max={duration}
+            step={0.1}
+            value={position}
+            aria-valuetext={clock(position) + " of " + clock(duration)}
+            onChange={(e) => {
+              if (video.current) video.current.currentTime = e.currentTarget.valueAsNumber;
+              setPosition(e.currentTarget.valueAsNumber);
+            }}
+          />
+          <span aria-hidden="true">
+            {clock(position)} / {clock(duration)}
+          </span>
+          <button aria-label="Replay" onClick={() => toggle(true)}>
+            <RotateCcw />
+          </button>
+          {document.fullscreenEnabled && (
+            <button
+              aria-label={fullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+              onClick={() =>
+                fullscreen ? document.exitFullscreen() : player.current?.requestFullscreen()
+              }
+            >
+              {fullscreen ? <Minimize /> : <Maximize />}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
   );
 }
 

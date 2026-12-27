@@ -234,6 +234,7 @@ body:has(.home dialog[open]) {
   gap: 2vw;
   align-items: start;
 }
+.projects[data-count="4"],
 .projects[data-count="2"] {
   grid-template-columns: repeat(2, 1fr);
 }
@@ -299,6 +300,12 @@ body:has(.home dialog[open]) {
   height: 100%;
   object-fit: cover;
   transition: transform 0.55s;
+}
+@media (min-width: 851px) {
+  .projects[data-count="4"] .cover,
+  .projects[data-count="2"] .cover {
+    aspect-ratio: 2.03;
+  }
 }
 .case:hover img {
   transform: scale(1.045);
@@ -492,56 +499,112 @@ body:has(.home dialog[open]) {
   color: var(--blue);
 }
 .reel {
-  width: min(960px, 94vw);
+  width: min(1120px, 94vw, calc((90dvh - 132px) * 16 / 9));
   background: var(--ink);
-  color: white;
+  color: var(--paper);
 }
-.screen {
-  aspect-ratio: 16/9;
+.reel .close {
+  top: 10px;
+  right: 12px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.reel .close:hover {
+  color: white;
+  background: var(--blue);
+}
+.player:fullscreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--ink);
+}
+.reelTitle {
+  padding: 0 1.25rem;
   display: flex;
   align-items: center;
-  justify-content: center;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-.screen img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  filter: brightness(0.62);
-}
-.screen p {
-  text-align: center;
+  gap: 0.7rem;
+  height: 62px;
   font-weight: 700;
-  font-size: clamp(1.7rem, 6.5vw, 5rem);
-  letter-spacing: -0.07em;
-  line-height: 1.05;
+  font-size: 1.125rem;
+  letter-spacing: -0.045em;
 }
-.screen span {
+.reelTitle::before {
+  content: "";
+  width: 26px;
+  height: 20px;
+  background: var(--paper);
+  mask: url(/bayline-studio/mark.svg) center / contain no-repeat;
+}
+.player:fullscreen .reelTitle {
+  display: none;
+}
+.screen {
   display: block;
-  font-size: clamp(0.94rem, 2vw, 1.35rem);
-  letter-spacing: -0.025em;
-  margin-top: 0.9rem;
-  font-weight: 400;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  background: var(--blue);
+}
+.player:fullscreen .screen {
+  background: black;
+  flex: 1;
 }
 .controls {
-  padding: 1rem;
-  gap: 1rem;
+  flex-shrink: 0;
+  padding: 0.75rem;
+  gap: 0.6rem;
+  font:
+    0.85rem/1 BaylineMono,
+    monospace;
 }
 .controls button {
-  min-width: 62px;
-  min-height: 38px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
 }
-:where(.home) progress {
+.controls button:hover {
+  background: #34363c;
+}
+.controls svg {
+  width: 21px;
+}
+.controls input {
   flex: 1;
   accent-color: #94afff;
-  height: 6px;
+  height: 36px;
   min-width: 0;
-  width: 100%;
+  cursor: pointer;
+}
+.controls a {
+  text-decoration: underline;
+}
+@media (max-height: 480px) {
+  .reel {
+    width: min(94vw, calc((90dvh - 106px) * 16 / 9));
+  }
+  .reelTitle {
+    height: 52px;
+  }
+  .reel .close {
+    top: 5px;
+  }
+  .player .controls {
+    padding-block: 4px;
+  }
+}
+@media (max-width: 540px) {
+  .controls {
+    gap: 0.25rem;
+    padding: 0.5rem;
+    font-size: 0.75rem;
+  }
+  .controls span {
+    display: none;
+  }
 }
 @media (max-width: 1050px) {
   .window i {
@@ -726,9 +789,6 @@ body:has(.home dialog[open]) {
     gap: 1rem;
     flex-wrap: wrap;
     font-size: 0.875rem;
-  }
-  .screen {
-    aspect-ratio: 1;
   }
 }
 @media (max-width: 360px) {
