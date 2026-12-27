@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { projects, type ProjectCategory } from "@/lib/data/projects";
+import { projectCaption, projects, type ProjectCategory } from "@/lib/data/projects";
 import { StudioDialog } from "./studio-dialog";
 import styles from "./home.module.css";
 
@@ -50,29 +50,29 @@ export function SelectedWork() {
         </div>
       </div>
       <div className={styles.projects} data-count={visible.length}>
-        {visible.map(({ name, image, imagePosition, width, height, caption }, index) => (
+        {visible.map((item, index) => (
           <button
-            key={name}
+            key={item.name}
             className={styles.case}
             aria-haspopup="dialog"
             onClick={() => setSelected(index)}
           >
             <span className={styles.window}>
               <i aria-hidden="true" />
-              <strong>{name}</strong>
+              <strong>{item.name}</strong>
               <b aria-hidden="true" />
             </span>
             <span className={styles.cover}>
               <Image
                 unoptimized
-                src={image}
+                src={item.image}
                 alt=""
-                width={width ?? 1024}
-                height={height}
-                style={{ objectPosition: imagePosition }}
+                width={item.width ?? 1024}
+                height={item.height}
+                style={{ objectPosition: item.imagePosition }}
               />
             </span>
-            <span className={styles.caption}>{caption}</span>
+            <span className={styles.caption}>{projectCaption(item)}</span>
           </button>
         ))}
       </div>
@@ -98,7 +98,7 @@ export function SelectedWork() {
             />
             <div className={styles.info}>
               <div aria-live="polite">
-                <p className={styles.projectType}>{project.caption}</p>
+                <p className={styles.projectType}>{projectCaption(project)}</p>
                 <h2 id="project-name">{project.name}</h2>
                 <p>{project.story}</p>
               </div>

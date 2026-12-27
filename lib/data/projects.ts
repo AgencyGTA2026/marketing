@@ -23,15 +23,6 @@ export const projects: Project[] = [
       "A restaurant review is most useful when you can compare it with another spot nearby. We organised independent reviews by neighbourhood and made scores easy to scan, so Ottawa readers can narrow down where to go and read the full review before heading out.",
   },
   {
-    name: "Coachly",
-    categories: ["app"],
-    image: "/bayline-studio/coachly.webp",
-    height: 504,
-    caption: "Web app · Coaching software",
-    story:
-      "Coaches needed to pick up where the last session ended. Coachly brought preparation, session notes, recaps and client progress into one workspace. A coach could review earlier notes before a call and share a recap afterwards. The app has since been retired.",
-  },
-  {
     name: "AutoBlogWriter",
     categories: ["automation", "app"],
     image: "/bayline-studio/writer.webp",
@@ -39,6 +30,16 @@ export const projects: Project[] = [
     caption: "Automation · Content publishing",
     story:
       "Publishing a post involves research, drafting, imagery, links and distribution. AutoBlogWriter brings those steps together in a single workflow. An editor can start with a keyword, review the draft and prepare it for publishing along with social posts.",
+  },
+  {
+    name: "Coachly",
+    categories: ["app"],
+    image: "/bayline-studio/coachly.webp",
+    height: 504,
+    archived: true,
+    caption: "Coaching app",
+    story:
+      "We built Coachly to help coaches pick up where the last session ended. They could review past notes before a call, track client goals and share a recap afterwards. Coachly has since been retired.",
   },
 ];
 
@@ -49,7 +50,10 @@ type Project = {
   height: number;
   width?: number;
   imagePosition?: string;
-  href?: string;
   caption: string;
   story: string;
-};
+} & ({ archived: true; href?: never } | { archived?: false; href?: string });
+
+export function projectCaption(project: Project) {
+  return project.archived ? `Archived project · ${project.caption}` : project.caption;
+}

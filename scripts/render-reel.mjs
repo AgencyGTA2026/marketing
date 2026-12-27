@@ -5,7 +5,7 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { projects } from "../lib/data/projects.ts";
+import { projectCaption, projects } from "../lib/data/projects.ts";
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || "playwright");
 const fps = 30;
@@ -14,7 +14,7 @@ const duration = 4 + projects.length * chapterDuration;
 const shots = {
   PermiPro: ["permipro-dashboard", "#1949ed", 0.599, 0.421],
   "Ottawa Burger Spot": ["ottawa-burger-landing", "#ffba32", 0.14, 0.86],
-  Coachly: ["coachly-landing", "#207253", 0.76, 0.37],
+  Coachly: ["coachly-session", "#207253"],
   AutoBlogWriter: ["autoblogwriter-landing", "#bba8ff", 0.115, 0.8],
 };
 
@@ -31,11 +31,13 @@ try {
       asset("/bayline-studio/" + name + ".woff", "font/woff"),
     ),
     mascot: asset("/bayline-studio/mac.webp"),
-    chapters: projects.map(({ name, image, caption }) => {
+    chapters: projects.map((project) => {
+      const { name, image, archived } = project;
       const [screen, accent, x, y] = shots[name];
       return {
         name,
-        caption,
+        caption: projectCaption(project),
+        archived,
         accent,
         x,
         y,
@@ -238,12 +240,12 @@ async function setup({ fonts, mascot, chapters, chapterDuration }) {
     c.restore();
   }
   function project(index, t) {
-    const { cover, screen, name, caption, accent, x, y } = chapters[index];
+    const { cover, screen, name, caption, archived, accent, x, y } = chapters[index];
     const enter = out(ramp(t, 0, 0.5));
     box(0, 0, W, H, 0, paper);
     logo(92, 69, 1.65, blue);
     text("0" + (index + 1) + " / 0" + chapters.length, 210, 115, 42, ink, "left", true);
-    text((name === "Coachly" ? "Retrospective · " : "") + caption, 1828, 115, 43, ink, "right", true);
+    text(caption, 1828, 115, 43, ink, "right", true);
     text(name, 77 - (1 - enter) * W, 368, 244, ink, "left", false, 1460);
     star(1740, 298, 92 * enter, t * 1.4, blue);
     const top = 442 + (1 - out(ramp(t, 0.06, 0.56))) * 660;
@@ -279,7 +281,7 @@ async function setup({ fonts, mascot, chapters, chapterDuration }) {
     c.translate(960 + (1 - rise) * sign * 960, 524 + (1 - rise) * 1200);
     c.rotate(sign * ((1 - rise) * 0.29 + 0.028 - 0.047 * push));
     c.scale(0.93 + 0.053 * push, 0.93 + 0.053 * push);
-    const sw = 1470,
+    const sw = Math.min(1470, (918 * screen.width) / screen.height),
       sh = (sw * screen.height) / screen.width,
       bar = 78;
     const left = -sw / 2,
@@ -293,10 +295,10 @@ async function setup({ fonts, mascot, chapters, chapterDuration }) {
     box(left, sy - bar, sw, sh + bar, 26, null, ink);
     box(left, sy - 3, sw, 6, 0, ink);
     for (let j = 0; j < 3; j++) box(left + 30 + 30 * j, sy - 49, 19, 19, 10, ink);
-    text(name, 0, sy - 23, 46, ink, "center");
+    text(archived ? name + " · Archived project" : name, 0, sy - 23, 46, ink, "center");
     star(-left - 49, sy - 39, 22, t * 1.25, blue);
     const u = out(ramp(t, 2.12, 0.98));
-    if (u > 0)
+    if (!archived && u > 0)
       mouse(left + sw * x + (1 - u) * 970, sy + sh * y + (1 - u) * 710 - Math.sin(u * Math.PI) * 146, t);
     c.restore();
   }

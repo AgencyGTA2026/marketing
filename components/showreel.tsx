@@ -2,7 +2,7 @@
 
 import { Maximize, Minimize, Pause, Play, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { projects } from "@/lib/data/projects";
+import { projectCaption, projects } from "@/lib/data/projects";
 import { StudioDialog } from "./studio-dialog";
 import styles from "./home.module.css";
 import hero from "./studio-hero.module.css";
@@ -60,8 +60,8 @@ function Playback() {
         onError={() => setFailed(true)}
       />
       <p id="reel-summary" className={styles.visuallyHidden}>
-        Bayline Digital, Toronto. {projects.map((p) => p.name + " — " + p.caption).join(". ")}. Coachly
-        is a retrospective. Visit baylinedigital.com.
+        Bayline Digital, Toronto. {projects.map((p) => p.name + " — " + projectCaption(p)).join(". ")}.
+        Visit baylinedigital.com.
       </p>
       {failed ? (
         <p className={styles.controls} role="alert">
