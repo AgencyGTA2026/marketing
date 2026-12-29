@@ -7,10 +7,10 @@ export function ConstructionBrief() {
     <section className={styles.brief} aria-labelledby="construction-brief">
       <div>
         <p className={styles.label}>Bayline Leads · Pilot</p>
-        <h2 id="construction-brief">Durham Construction Brief</h2>
+        <h2 id="construction-brief">Ontario Construction Brief</h2>
         <p className={styles.description}>
-          Quoting work in Durham Region? Our weekly brief will help contractors and suppliers
-          see who’s building, what stage a project is at and when to ask about work.
+          Find construction projects across Ontario that fit your trade. Our weekly brief will
+          help contractors and suppliers see who’s building and when to ask about work.
         </p>
         <p className={styles.description}>
           See what the Wilson Road bridge project in Oshawa means for your trade,
